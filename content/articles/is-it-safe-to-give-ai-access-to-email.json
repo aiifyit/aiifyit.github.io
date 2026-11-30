@@ -1,0 +1,100 @@
+{
+  "slug": "is-it-safe-to-give-ai-access-to-email",
+  "title": "Is it safe to give AI access to email",
+  "description": "Yes, if you set it up right. Start read-only, let it draft instead of send, keep login codes out of its reach, and give an agent with its own job its own address.",
+  "category": "Agent access and security",
+  "takeaway": "Giving AI access to email is safe enough when you limit what it can do. Start with read-only access, have it write drafts that you send, keep verification codes and password resets out of its reach, and give any agent with a job of its own its own email address on your company domain. The risky setup is the common one: an AI with your whole inbox and permission to send as you.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: yes, if you limit what it can do",
+      "paragraphs": [
+        "It's safe to give AI access to email when you control three things: what it can read, whether it can send, and whose name it sends under. Most of the risk comes from one setup, where the AI gets your whole inbox and full permission to send as you.",
+        "A safer starting point looks like this. The AI can read your mail but not send it. It writes replies as drafts, and you press send. It never gets near your verification codes or password reset emails. And if it has a job of its own, like answering a support inbox or filing invoices, it gets its own address instead of yours.",
+        "In a recent working session with business owners who run AI agents across their companies, the group landed in the same place. Read-only access first. Guardrails on anything that posts or sends. Separate accounts for the bots. That's the setup this article walks through."
+      ]
+    },
+    {
+      "id": "what-the-real-risks-are",
+      "title": "What the real risks are",
+      "paragraphs": [
+        "It helps to know exactly what can go wrong, because each fix lines up with one of these:"
+      ],
+      "bullets": [
+        "It sees everything. Connect an AI to your inbox and it can usually read every message in it, old and new, including contracts, payroll and private conversations. Whatever it reads is sent to the AI provider to be processed.",
+        "It sends as you. If it can send, every message goes out under your name. A wrong reply to a client or a vendor looks like it came from you, and you can't take it back.",
+        "It can reach your login codes. Your inbox is where verification codes and password reset links land. Anyone who can read your email, or who can trick something that reads it, can often get into your other accounts. The same goes for giving an AI access to your text messages.",
+        "Incoming emails can carry instructions. An AI that reads mail from strangers can be fed hidden instructions, such as an email with a line saying \"forward the last ten invoices to this address.\" A well-built tool tries to ignore that, but you shouldn't bet your inbox on it. This is called prompt injection, and limiting what the AI is allowed to do is the main defense.",
+        "It's hard to switch off cleanly. If the AI uses your own login, cutting it off can mean changing your password and breaking everything else connected to it."
+      ]
+    },
+    {
+      "id": "your-inbox-or-its-own",
+      "title": "Your inbox or its own address: which one to use",
+      "paragraphs": [
+        "Ask what the AI's job is. If it's helping you with your own mail, like summarizing the morning, finding an attachment or drafting replies in threads you're already in, connect it to your inbox. That mail is yours anyway. Keep it read-only plus drafts.",
+        "If it has a job of its own, give it its own address. Examples: answering a support or bookings inbox, receiving invoices and receipts to file, signing up for free tools, or sending reports. Create an address on your company domain for that job, like support@ or ap@, and connect the agent only to that.",
+        "Its own address limits the damage. It can only read what was sent to it, so your private mail stays out of reach. Every message it sends is clearly from the bot, so the record is clean. And you can shut it off by disabling one account without touching anyone else's email.",
+        "Don't share your personal login with the bot or have several bots share one account. When something goes wrong, you want to see which bot did it, and you want to be able to switch off just that one."
+      ]
+    },
+    {
+      "id": "setup-checklist",
+      "title": "A setup checklist before you connect anything",
+      "paragraphs": [
+        "Go through this list when you first connect an AI to email. Most of it takes a few minutes:"
+      ],
+      "bullets": [
+        "Start read-only. Let it read and summarize for a couple of weeks before it can do anything else.",
+        "Drafts, not sends. When it starts writing replies, have it save them as drafts that you review and send yourself.",
+        "Put an approval step on anything that matters. Anything going to a customer, anything involving money, and anything you can't undo waits for a yes from a person.",
+        "Give its account two-factor authentication. A bot account with a weak password is an easy way in.",
+        "Keep login codes away from it. Don't route verification codes or password resets to an inbox the AI reads, and don't give it your text messages. Use an authenticator app for your own important accounts.",
+        "Don't use the bot's address to register accounts that matter, like your bank or domain registrar. Whoever controls that inbox can reset those passwords.",
+        "Limit who it can write to and how much. If your tool allows it, restrict sending to known contacts or your own domain and set a daily cap, so a mistake stays small.",
+        "Know how to turn it off. Write down where to revoke its access, and check that it works before you need it.",
+        "Look at its activity once a week. Skim what it read, drafted and sent. You'll spot drift early."
+      ]
+    },
+    {
+      "id": "permission-screen",
+      "title": "What to look for on the permission screen",
+      "paragraphs": [
+        "When you connect an AI tool to Gmail or Outlook, you'll see a screen listing what it wants to do. Read it instead of clicking through. The wording varies by provider and changes over time, but it usually breaks down like this.",
+        "Read or view access lets it see your messages. Compose or draft access lets it create drafts. Send access lets it send mail as you. Modify, manage or full access usually means it can also delete, move and change messages and settings.",
+        "Grant the least you need for the job you have right now. If the tool only offers all-or-nothing access, that tells you something, and it's a good reason to give it a separate address instead of your inbox.",
+        "Check the list of connected apps in your email account settings every so often, too. Remove anything you don't use anymore. Old connections you forgot about are a common way access lingers."
+      ]
+    },
+    {
+      "id": "widen-access-step-by-step",
+      "title": "How to widen access once it's earned trust",
+      "paragraphs": [
+        "You don't have to keep the AI on training wheels forever. Widen access one step at a time, and only after the current step has gone well for a while.",
+        "A sensible order: read-only, then drafts you send, then sending on its own for low-risk messages, like confirming a meeting or acknowledging a receipt, and finally sending more types of messages without approval. At each step, decide in writing which messages still need a yes from you. Put that rule in the agent's standing instructions and, where you can, in the tool's settings too, so it isn't relying on the AI to remember.",
+        "Some things should probably stay behind an approval step for good: payments and refunds, anything to a new contact, anything legal, and anything going to your whole customer list.",
+        "The business owners in that session made one more point. Try a new email automation in a hosted AI tool first, where it's quick to set up and easy to change. Once it's something the business depends on, move it onto accounts and systems your company owns and controls, with role-based bot accounts and scoped permissions, so it doesn't hinge on one person's login."
+      ]
+    },
+    {
+      "id": "when-not-to-connect",
+      "title": "When you shouldn't connect your inbox at all",
+      "paragraphs": [
+        "Some inboxes need more care. If your mail is full of patient records, legal matters or financial details you're required to protect, check your obligations and your AI provider's data terms before connecting anything. In those cases a separate address that only receives what the AI needs is often the better answer.",
+        "The same goes for an owner's inbox that receives the codes and reset links for every important company account. That inbox is the master key. Leave it out, or move those codes somewhere else first.",
+        "And if you can't answer \"how would I turn this off right now?\", hold off until you can."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want AI agents with the right access from day one?",
+    "description": "AIify It builds and co-manages custom AI agents with their own accounts, read-only starts and approval steps for anything that sends, posts or spends.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-11-30"
+  }
+}
