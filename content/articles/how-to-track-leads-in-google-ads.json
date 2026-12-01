@@ -1,0 +1,104 @@
+{
+  "slug": "how-to-track-leads-in-google-ads",
+  "title": "How to track leads in Google Ads",
+  "description": "Set up conversion actions for forms and calls, save each lead's Google click ID in your CRM, and import closed sales into Google Ads to see cost per customer.",
+  "category": "Sales operations",
+  "takeaway": "To track leads in Google Ads, set up conversion actions for forms and calls, keep auto-tagging on, and save each lead's Google click ID (the GCLID) on its CRM record through a hidden form field. Tag other sources with UTM parameters and call tracking numbers, and pull in Local Services Ads leads, which Google reports separately. Then record which leads become sales, import them into Google Ads, and fund the sources that win customers under your target cost.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: track each lead from the click to the sale",
+      "paragraphs": [
+        "To track leads in Google Ads, set up a conversion action for each way people contact you, mainly form submissions and phone calls. Keep auto-tagging on, and capture the Google click ID (the GCLID) from each ad click in a hidden form field, so it's saved on the lead's record in your CRM. Then mark which leads become customers and import those sales back into Google Ads as offline conversions.",
+        "Do the same for every other source: UTM tags on links from other ad platforms, tracking numbers for calls, and your Local Services Ads leads, which Google reports separately. Once every lead in your CRM shows where it came from and whether it bought, you can see what each source costs per lead and, more usefully, per customer."
+      ]
+    },
+    {
+      "id": "why-lead-counts-arent-enough",
+      "title": "Why a count of leads isn't enough",
+      "paragraphs": [
+        "Here's a common situation. A business spends heavily on ads through an agency, and the monthly report shows clicks, leads and cost per lead. But nobody tracks which leads turn into sales, so nobody can say which campaigns pay for themselves. The owner can't tell what's working, and neither can the agency.",
+        "A lead isn't a sale. A form fill from someone outside your area, a pitch from a vendor and a request from a buyer ready to book a big job each count as one lead. If one campaign brings cheap leads that rarely buy and another brings pricier leads that usually do, cost per lead will point you at the wrong one.",
+        "Google's automated bidding has the same blind spot. It works toward whatever you've told it counts as a conversion, so if that's a form fill, it finds people who fill out forms, whether or not they buy. That's why tracking comes before any new campaign."
+      ]
+    },
+    {
+      "id": "set-up-conversion-actions",
+      "title": "Set up conversion actions for forms and calls",
+      "paragraphs": [
+        "A conversion action is what Google Ads counts as a lead. Create a separate one for each way people reach you, so forms and calls don't blur into one total:"
+      ],
+      "bullets": [
+        "Form submissions. Track them with the Google tag or Google Tag Manager, and count a lead only when the form actually goes through, such as when the thank-you page loads. Counting button clicks also counts people who hit an error.",
+        "Calls from your ads. If your ads show your phone number, count those calls and set a minimum call length, such as 60 seconds, so hang-ups and wrong numbers don't count.",
+        "Calls from your website. Where it's available, Google can show visitors from your ads a forwarding number on your site and count calls to it. A call tracking service, covered below, does this for every source.",
+        "Taps on your number. On mobile, count taps on your phone number too, but trust them less than connected calls, since a tap only means someone tried.",
+        "Counting settings. For leads, count one conversion per ad click, so a double submission isn't two leads. If you also import conversions from Google Analytics, make sure the same form fill isn't counted twice."
+      ]
+    },
+    {
+      "id": "carry-the-source-into-your-crm",
+      "title": "Make every lead carry its source into your CRM",
+      "paragraphs": [
+        "The lead's record in your CRM also has to say where it came from, so you can later match it to whether it bought. If your forms just email leads to someone who retypes them into the CRM, the source gets lost right there, so send submissions straight in. Then cover every source:"
+      ],
+      "bullets": [
+        "Google Ads clicks. With auto-tagging on, each ad click adds a click ID, the GCLID, to your landing page's address. Save it in a cookie, in case the visitor browses first, and put it in a hidden field on every form. Some form tools and CRMs handle this for you. On some iPhone traffic you'll see a gbraid or wbraid value instead, so capture those too.",
+        "Campaign and keyword. The click ID means nothing to a person reading it, so also add UTM tags to your Google ads, using Google's ValueTrack parameters, such as {campaignid} and {keyword}, to fill in the values. Capture those in hidden fields too.",
+        "Other ad platforms. Add UTM parameters to every ad link on social and other platforms: utm_source, utm_medium and utm_campaign at minimum, plus utm_content to tell ads apart. Capture them the same way.",
+        "Phone calls. A call tracking service shows each visitor a number tied to where they came from and logs each call with its source and, for Google clicks, the click ID. Make sure those calls reach the CRM as leads.",
+        "Local Services Ads. Leads from these pay-per-lead ads are reported separately from your regular Google Ads conversions and come in through Google, not your website, so your tags won't see them. Bring them into the CRM by export, a CRM integration or Google's API, labeled as their own source.",
+        "Everything else. Referrals and organic search need a source too, even if it's a required \"How did you hear about us?\" field for leads entered by hand."
+      ]
+    },
+    {
+      "id": "test-every-form",
+      "title": "Test every form and phone number before anything changes",
+      "paragraphs": [
+        "Tracking breaks quietly. A new form goes up without the hidden fields, a plugin update strips them, or a thank-you page gets renamed and conversions stop counting. You find out weeks later, and those leads can't be traced.",
+        "Keep a list of every form and tracking number, and test each one. Add a made-up click ID to a page address, like ?gclid=test123, submit the form, and check the CRM record for the click ID, source and campaign. Do the same with a UTM-tagged link, place a test call to each number, then delete the test leads.",
+        "Do it before switching to a new website or form tool, and again right after. New forms can look identical while missing the hidden fields or sending submissions somewhere else. Confirm every form reaches the CRM before the old site comes down."
+      ]
+    },
+    {
+      "id": "send-sales-back-to-google-ads",
+      "title": "Record the sale and send it back to Google Ads",
+      "paragraphs": [
+        "Your CRM needs a clear answer on every lead: did it become a customer, when, and for how much? Make updating that part of closing a sale, not a month-end cleanup job.",
+        "Then import those sales into Google Ads as offline conversions. Create a conversion action for imported sales, and send each sale with the lead's click ID, the time of the sale and its value. You can upload a file, schedule uploads from a spreadsheet, use your CRM's built-in Google Ads connection if it has one, or use the Google Ads API. Sales matched by click ID must reach Google within 90 days of the click, so automate it.",
+        "Turn on enhanced conversions for leads as well. It matches sales using a hashed version of the email address or phone number from your form, so it can catch some sales whose click ID went missing.",
+        "Once sales flow in reliably, make the closed sale your primary conversion and keep form fills and calls as secondary. Google's automated bidding then works toward customers instead of form fills. If you close only a few sales a month, a qualified lead or booked appointment can be the main goal instead, since there are more of them and they arrive sooner."
+      ]
+    },
+    {
+      "id": "cost-per-customer-dashboard",
+      "title": "Compare cost per lead with cost per customer, then move budget",
+      "paragraphs": [
+        "Now build the report that matters: a sales dashboard showing spend, leads, cost per lead, customers, cost per customer and revenue for each source, and for each ad type within Google Ads, such as search ads versus display ads. Spend comes from the ad platforms. Leads and sales come from the CRM.",
+        "A hypothetical example shows why you need both costs. You spend $3,000 a month on search ads and get 60 leads at $50 each, and 12 become customers: $250 per customer. You spend the same $3,000 on display ads and get 150 leads at $20 each, but only 3 become customers: $1,000 per customer. Display wins on cost per lead. Search is four times better on cost per customer.",
+        "Two cautions. If a search campaign also shows on the Display Network, look at those results separately. And sales trail leads, so judge a month's spend once its leads have had time to close.",
+        "Then move budget toward what turns into sales, not what gets clicks. Set a target for what you can afford to pay per new customer. For example, if a typical new customer brings in $2,000 of gross profit in their first year, you might set it at $400. You're looking for a source under that target that stays under it as you spend more, so raise budgets in steps and keep watching. If an agency runs your ads, ask for this report monthly, built on your CRM's sales data."
+      ]
+    },
+    {
+      "id": "ai-ad-testing-comes-last",
+      "title": "Then let AI test your ads, not before",
+      "paragraphs": [
+        "With sales tracking working, AI can take on the volume side of ad testing: writing dozens of headline and description variations, making image versions, running split tests, and giving you a daily list of what to keep, what to stop and what to try next.",
+        "The order matters because AI optimizes toward the numbers it can see. Without sales data, that means clicks and form fills, and it will favor whichever ads get the most of them. A catchy ad that draws curious clicks can win every test and still lose money.",
+        "So point the testing at cost per customer, or at qualified leads while recent sales are still closing, and have a person approve what goes live. Skip the tracking and the AI ends up chasing clicks, the same problem you started with."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want to see which ads actually turn into customers?",
+    "description": "AIify It builds and co-manages integrations that connect your ad accounts, website forms, call tracking and CRM, so every lead keeps its source, closed sales flow back into Google Ads and your dashboard shows cost per customer.",
+    "label": "Explore workflow integration",
+    "href": "/services/workflow-integration/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-01"
+  }
+}
