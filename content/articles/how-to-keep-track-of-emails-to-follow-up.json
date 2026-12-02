@@ -1,0 +1,128 @@
+{
+  "slug": "how-to-keep-track-of-emails-to-follow-up",
+  "title": "How to keep track of emails to follow up",
+  "description": "Track the promises inside your emails, not the emails. Keep two lists, what you owe and what you're waiting on, and let an AI assistant build and update them.",
+  "category": "Custom AI agents",
+  "takeaway": "Don't track emails, track the commitments inside them: what you promised someone and what someone promised you. Keep both in one simple list with an owner, a due date, a status and a next step. Then have an AI assistant with read access to your inbox and meeting notes fill that list for you and recheck it every few hours, drafting nudges you approve before anything goes out.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: track the promise, not the email",
+      "paragraphs": [
+        "To keep track of emails you need to follow up on, stop tracking the emails and start tracking the commitments inside them. Every follow-up comes down to one of two things: something you promised someone, or something someone promised you.",
+        "Keep both in one list. For each item, write down what was promised, who owes it, who it's owed to, when it's due, and what happens next. Check that list, not your inbox, when you plan your day.",
+        "You can do this by hand with a spreadsheet. The faster way is to give an AI assistant read access to your email and have it build the list for you, then recheck your inbox every few hours and keep the list current. The rest of this article shows both, starting with why the usual tricks stop working."
+      ]
+    },
+    {
+      "id": "why-flags-and-folders-break",
+      "title": "Why flags, folders and snoozing stop working",
+      "paragraphs": [
+        "These are the usual ways people track emails they need to follow up on. Each one is fine on its own:"
+      ],
+      "bullets": [
+        "Flagging or starring emails that need a follow-up.",
+        "A \"Follow up\" or \"Waiting for\" folder or label.",
+        "Snoozing an email so it comes back on a certain day.",
+        "A spreadsheet or task list where you copy the important ones.",
+        "Reminders that bounce an email back if nobody replies."
+      ]
+    },
+    {
+      "id": "the-two-reasons-they-fail",
+      "title": "The two reasons they fail",
+      "paragraphs": [
+        "All of those work for a week or two. Then they slip, for two reasons.",
+        "First, they depend on you filing each email at the moment you send or read it. On a busy day you won't. You'll read an email on your phone between meetings, think \"I'll deal with that later,\" and it scrolls out of sight. The system is only as good as your worst afternoon.",
+        "Second, they track the email, not the promise inside it. A flagged email doesn't tell you what you owe or by when. A thread with twelve replies might contain three separate commitments, two from you and one from the other person. A flag on the thread covers none of them clearly.",
+        "Promises also don't only live in email. You say \"I'll send that over Friday\" on a call, and it never gets written down anywhere. If your follow-up system only looks at your inbox, it misses those."
+      ]
+    },
+    {
+      "id": "two-lists",
+      "title": "Keep two lists: what you owe and what you're waiting on",
+      "paragraphs": [
+        "Split your follow-ups into two kinds, because you handle them differently.",
+        "What you owe is anything you said you'd do: \"I'll send the proposal Friday,\" \"Let me check with my accountant and get back to you,\" \"I'll introduce you to her next week.\" If you drop these, people stop trusting your word.",
+        "What you're waiting on is anything someone else said they'd do for you: \"I'll get you my availability,\" \"Invoice coming this week,\" \"I'll have the signed contract back Monday.\" If you don't chase these, work stalls and nobody notices until it's late.",
+        "Each item gets one row with the same few fields:"
+      ],
+      "bullets": [
+        "What was promised, in one plain sentence.",
+        "Who owes it and who it's owed to.",
+        "Where it came from, with a link to the email or the meeting notes.",
+        "The date it was added and the due date, if one was stated.",
+        "Status: open, waiting on someone, at risk, overdue or done.",
+        "The next step, like \"send the draft\" or \"nudge them Thursday.\""
+      ]
+    },
+    {
+      "id": "let-ai-build-the-list",
+      "title": "Let an AI assistant build the list from your inbox",
+      "paragraphs": [
+        "Reading through hundreds of emails to find promises is exactly the kind of work an AI assistant does well. Connect it to your email with read access, plus your calendar and meeting notes or transcripts if you have them, and ask it to sweep for commitments.",
+        "You don't need a CRM or a new project management tool for this. A CRM is just a database you were never set up to edit easily. A simple database or a Google Sheet the assistant manages is plenty, and you can look at it like any other spreadsheet.",
+        "Here's an instruction you can copy and adjust:",
+        "\"Go through my email from the last 60 days and my meeting notes. Find every commitment: things I promised someone and things someone promised me. Put each one in a tracker with these columns: what was promised, who owes it, who it's owed to, source link, date added, due date if stated, status (open, waiting on someone, at risk, overdue, done), and next step. Skip newsletters, receipts and automated notifications. If you can't tell who owes what, don't guess. List those as questions for me.\"",
+        "That last line matters. You want the assistant to bring you its doubts, not quietly fill in the blanks."
+      ]
+    },
+    {
+      "id": "what-it-looks-like",
+      "title": "What this looks like on the first run",
+      "paragraphs": [
+        "In a recent client working session, we set this up live for a business owner and their assistant. The AI went through the owner's email and came back with about 40 real commitments: roughly two dozen open, about ten waiting on someone else, and a few flagged as overdue or at risk.",
+        "One of the overdue items was a set of invoices from a couple of months earlier that nobody had closed out. That's typical. The first sweep almost always turns up something that's been sitting for weeks because it was buried in a thread.",
+        "The assistant also came back with questions instead of guesses. It couldn't tell whether that set of invoices was owed to the owner or by the owner, so it asked. It also asked whether to track only the owner's commitments, or the assistant's too.",
+        "Then it asked one more thing: how often should it sweep for new commitments and send what's due? The answer was every few hours. Within the same session, the whole list was sitting in a Google Sheet with an owner, a next step and the date added for every item."
+      ]
+    },
+    {
+      "id": "keep-it-current",
+      "title": "Keep the list current without touching it",
+      "paragraphs": [
+        "A list you build once goes stale in a week. Set the assistant to sweep on a schedule. Every few hours works for a busy inbox. Morning and afternoon is enough for most people.",
+        "On each sweep, it should add new commitments, update the status of existing ones, and send you a short digest. Ask for this format:",
+        "\"Send me: what's due today, what's overdue, and what I'm waiting on from others that's more than three days old. For each waiting item, suggest a one-line nudge. Keep it short.\"",
+        "Let it close items on its own when the evidence is clear, like when you sent the attachment you promised or the other person replied with what you asked for. When it's not clear, have it ask you before marking something done. A wrongly closed item is worse than an open one, because nobody looks at it again."
+      ]
+    },
+    {
+      "id": "nudges-with-approval",
+      "title": "Have it draft the nudges, and you send them",
+      "paragraphs": [
+        "The \"waiting on\" list is where most of the time savings are. Instead of writing \"Just checking in on this\" ten times a week, have the assistant draft each nudge in the right thread, with the specific thing you're waiting for.",
+        "Keep a human approval step. The assistant leaves the drafts in your drafts folder or shows them to you, and you send the ones you want. It's your name on the email, and some nudges need a softer touch than others, like a client who's already unhappy or a partner you don't want to rush.",
+        "Once you trust the drafts, you can approve a batch in a minute or two. That's still far faster than remembering, finding the thread and writing each one yourself."
+      ]
+    },
+    {
+      "id": "keep-private-commitments-private",
+      "title": "Keep private commitments private",
+      "paragraphs": [
+        "Your inbox has things in it that other people shouldn't see: money, personnel issues, private conversations. A commitment tracker built from that inbox carries the same sensitivity.",
+        "So run it on a private assistant that's connected only to the inboxes that belong in it. Don't build it on a shared team account where other people, or their assistants, can read the results.",
+        "If two people need it, like an owner and the assistant who handles their calendar, start with a private version and test it. Once it looks right, move it to one shared source of truth that both of you update, with separate tabs or views and access limited to the two of you. That way, the two assistants don't have to message each other to stay in sync. They both read and write the same list."
+      ]
+    },
+    {
+      "id": "when-manual-is-enough",
+      "title": "When a simple manual system is enough",
+      "paragraphs": [
+        "If you get a few dozen emails a day and make a handful of promises a week, you may not need any of this. A \"Waiting for\" label and a five-minute review every morning can work fine.",
+        "The test is simple: have you dropped a follow-up in the last month that cost you something? A late invoice, a missed intro, a client who had to chase you? If so, your volume has outgrown your memory, and it's time to let something else do the tracking."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want an assistant that tracks every promise in your inbox?",
+    "description": "AIify It builds custom AI agents that pull commitments out of your email and meetings, keep them current, and bring you drafted follow-ups to approve.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-02"
+  }
+}
