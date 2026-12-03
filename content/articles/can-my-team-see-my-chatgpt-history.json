@@ -1,0 +1,103 @@
+{
+  "slug": "can-my-team-see-my-chatgpt-history",
+  "title": "Can my team see my ChatGPT history",
+  "description": "Your coworkers can't see your ChatGPT chats unless you share a link. But in a company workspace, admins can access, export and delete your conversations.",
+  "category": "Agent access and security",
+  "takeaway": "In a company ChatGPT workspace, your teammates don't see your chat history unless you share a specific conversation with them. Your workspace admins are different: in ChatGPT Business they can view, export and delete conversations, and in Enterprise and Edu they can pull conversation logs through compliance tools. The bigger question is which account each AI tool is signed into and what you've connected to it, so keep private assistants and company workspaces strictly apart.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: your coworkers can't, your admins can",
+      "paragraphs": [
+        "If you use ChatGPT through your company's workspace, your teammates can't browse your chat history. Each person has their own. A coworker only sees a specific conversation if you create a shared link for it, and in ChatGPT Business (formerly Team) those links only work inside the same workspace. Sharing a GPT or a project with others is also something you choose to do.",
+        "Your workspace admins are a different story. OpenAI's enterprise privacy page says that in ChatGPT Business, workspace admins have control over the workspace and can view, access, export and delete end-user conversations in it. In ChatGPT Enterprise and Edu, admins can pull conversation logs through OpenAI's compliance tools.",
+        "So the honest answer is: the person at the next desk can't read your chats, but the people who run your company's account may be able to. If you're using a personal ChatGPT account, your company's admin doesn't manage it, with one exception covered below."
+      ]
+    },
+    {
+      "id": "what-admins-can-and-cant-see",
+      "title": "What admins can and can't see in each plan",
+      "paragraphs": [
+        "It helps to separate the tools an admin uses day to day from the ones that reach actual conversations."
+      ],
+      "bullets": [
+        "Usage analytics and spend controls. These show things like activity and costs. They don't hand admins your transcripts.",
+        "ChatGPT Business. Admins can view, access, export and delete conversations in the workspace. Workspace owners can also export a member's data from the Members page when that option is available.",
+        "ChatGPT Enterprise and Edu. Admins can pull conversation logs through the Compliance API and Compliance Platform. Messages from locked chats are included. Putting a PIN on a chat doesn't block authorized compliance access.",
+        "Any company-managed account. Your administrator may be able to access, export, audit, retain and delete your prompts, files, outputs and conversation history.",
+        "A personal ChatGPT account. You manage it, not your company's admin, unless your company's Enterprise or Edu workspace has claimed it."
+      ]
+    },
+    {
+      "id": "personal-vs-company-account",
+      "title": "Personal account or company account: why it matters",
+      "paragraphs": [
+        "The account you're signed into decides who else can get to your history. A company workspace exists so the business can manage its data, and that includes your chats. Assume anything you type there could be read by someone with admin rights, for a compliance review, an investigation, or when you leave.",
+        "A personal account keeps your company out of it, but it has its own trade-off. Consumer ChatGPT chats can be used to improve OpenAI's models unless you turn that off in Data Controls. Business and Enterprise data is excluded from training by default.",
+        "Neither choice is wrong. The mistake is not knowing which one you're in. It's easy to have both open in the same browser and paste something personal into the work account, or a client's numbers into your personal one."
+      ]
+    },
+    {
+      "id": "the-real-question",
+      "title": "The real question: which account each AI tool is on",
+      "paragraphs": [
+        "ChatGPT history is only part of the picture. More and more people have AI assistants that read their email, texts and calendar, and those assistants keep a history too.",
+        "In one working session, a business owner realized that his messages to a colleague were being read by that colleague's AI agent. His worry was simple: if that agent lived in a team workspace, his messages might be sitting somewhere other people could read them. It turned out the agent reading the colleague's texts ran on a personal account that was never connected to the team. No harm done, but nobody had thought to ask until then.",
+        "That's the lesson. Asking who can see your chat history is a good start. The better question is which account each AI tool is signed into, and what you've connected to it."
+      ]
+    },
+    {
+      "id": "agent-in-the-room",
+      "title": "Treat every AI agent like another person in the room",
+      "paragraphs": [
+        "Before, when you sent a message, the recipient read it and that was it. Once an agent is tapped into someone's inbox or texts, there's now a stored history of that message in another system, under whatever account the agent uses.",
+        "Agents also take things literally. A joke or an offhand comment can be read as a task and written down as one. That's harmless in a private assistant and awkward in a shared company tool where others can see the notes.",
+        "So write to people who use AI assistants the way you'd talk with a third person in the room. And for your own setup, keep a strict line between private assistants that handle your texts, personal email and family matters, and the team or company accounts you use for work. Don't connect personal texts or personal email to a team workspace. Decide source by source how much you feed in."
+      ]
+    },
+    {
+      "id": "practical-setups",
+      "title": "Two setups that keep things contained",
+      "paragraphs": [
+        "If you don't want your whole inbox inside an AI tool, give the assistant its own email address and forward only the messages you want it to see. It works from what you send it and nothing else. Any access you grant can be revoked at any time, so start small and add more only when it's useful.",
+        "For financial, legal or grant work, use a setup where you can see a log of everything the agent did, not just a message saying it's done. An audit trail shows which files it opened, what it changed and what it sent. If a number is wrong or a deadline slips, you can see where it happened instead of guessing."
+      ]
+    },
+    {
+      "id": "fifteen-minute-check",
+      "title": "A 15-minute check you can run today",
+      "paragraphs": [
+        "Sit down with a list and go through every AI tool you use. Most people find at least one surprise."
+      ],
+      "bullets": [
+        "List every AI tool you use, including chat apps, meeting note takers, browser extensions and email or text assistants.",
+        "Next to each one, note whether it's signed into a personal account or a company account.",
+        "Write down what's connected to each: email, texts, calendar, drive, meeting notes.",
+        "Move anything private, like family matters, health questions or personal finances, out of company-managed accounts.",
+        "Remove personal texts or personal email from any team workspace.",
+        "On personal ChatGPT, check Data Controls and decide whether your chats can be used to improve models.",
+        "Review your shared links and shared GPTs or projects, and delete the ones you no longer need.",
+        "For anything touching money, legal matters or grants, confirm you can see a log of what the agent actually did."
+      ]
+    },
+    {
+      "id": "what-to-do-at-work",
+      "title": "What this means for how you use ChatGPT at work",
+      "paragraphs": [
+        "Use your company workspace for company work, and write in it as if your admin could read it later, because they may be able to. That isn't a reason to avoid it. Business and Enterprise plans keep your data out of model training by default and give the company proper control, which is what you want for client and internal work.",
+        "Keep personal questions in a personal account you manage yourself. And when you connect any AI tool to your email, texts or files, ask the same two questions every time: which account is this on, and who else can get to what it stores?"
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want AI agents with clear lines between personal and company data?",
+    "description": "AIify builds and co-manages custom AI agents on accounts your company controls, with scoped access, separate inboxes and a log of everything the agent does.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-03"
+  }
+}
