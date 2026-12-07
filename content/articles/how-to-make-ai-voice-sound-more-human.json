@@ -33,7 +33,7 @@
       "title": "Add breaths and pauses between phrases",
       "paragraphs": [
         "People take small breaths between thoughts. Text-to-speech voices don't unless you tell them to, so they run sentences together at a steady speed. That steady speed is a big part of what sounds fake.",
-        "Add a short pause between the greeting and the request, and between any two ideas in the same turn. Most voice platforms support pause or break tags (often SSML, like <break time=\"300ms\"/>). If yours doesn't, commas, periods and ellipses usually slow the voice down a little.",
+        "Add a short pause between the greeting and the request, and between any two ideas in the same turn. Most voice platforms support pause or break tags (often an SSML break tag where you set the length, such as 300 milliseconds). If yours doesn't, commas, periods and ellipses usually slow the voice down a little.",
         "Don't overdo it. A pause in every sentence sounds as odd as no pauses at all. Put them where a person would naturally stop to breathe or think, then listen and adjust."
       ]
     },

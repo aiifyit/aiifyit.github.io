@@ -61,11 +61,7 @@ export function auditArticles(articles, site) {
     if (value.trim().length < min || value.length > max) error(location, `must contain ${min}–${max} characters`);
     if (value !== value.trim()) error(location, 'must not have surrounding whitespace');
     if (/\p{Cc}/u.test(singleLine ? value : value.replace(/[\n\r\t]/g, ''))) error(location, 'contains unsupported control characters');
-    // A quoted SSML pause is plain text (for example <break time="300ms"/>). The attribute
-    // is only a duration or a named strength, so the tag cannot carry markup. The template
-    // still escapes it. Every other tag remains rejected.
-    const withoutSsmlBreak = value.replace(/<break(?:\s+(?:time="\d+(?:\.\d+)?m?s"|strength="(?:none|x-weak|weak|medium|strong|x-strong)"))?\s*\/>/gi, '');
-    if (/<\/?[a-z][^>]*>/i.test(withoutSsmlBreak)) error(location, 'HTML is not allowed in plain-text content');
+    if (/<\/?[a-z][^>]*>/i.test(value)) error(location, 'HTML is not allowed in plain-text content');
   };
   const textArray = (value, location) => {
     if (!Array.isArray(value) || value.length === 0) return error(location, 'must be a non-empty array of strings');
