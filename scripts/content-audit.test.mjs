@@ -68,6 +68,17 @@ test('malformed metadata and invalid slugs are rejected', () => {
   assert.match(errorsFor(changed), /HTML is not allowed/);
 });
 
+test('an SSML break example is plain text and other tags stay rejected', () => {
+  const allowed = fixture();
+  allowed.sections[0].paragraphs[0] = 'Most platforms support pause tags (often SSML, like <break time="300ms"/>).';
+  assert.equal(errorsFor(allowed), '');
+  for (const html of ['<script>alert(1)</script>', '<break time="300ms"/><script>alert(1)</script>', '<img src=x>', '<break time="<script>alert(1)</script>"/>', '<a href="/book/">link</a>']) {
+    const changed = fixture();
+    changed.sections[0].paragraphs[0] = `Example ${html} stays blocked.`;
+    assert.match(errorsFor(changed), /HTML is not allowed/, html);
+  }
+});
+
 test('site identity requires valid HTTPS origin and known canonical routes', () => {
   for (const url of ['not-a-url', 'http://example.com', 'https://example.com/', 'https://user:password@example.com', 'https://example.com/private', 'https://example.com/?query=1', 'https://example.com/#fragment']) {
     assert.match(errorsFor(fixture(), { ...site, url }), /site.url/);

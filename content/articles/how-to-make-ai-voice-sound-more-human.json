@@ -1,0 +1,94 @@
+{
+  "slug": "how-to-make-ai-voice-sound-more-human",
+  "title": "How to make AI voice sound more human",
+  "description": "Slow down the opening line, add short breaths between phrases, wait for answers, and write the script the way people talk. The first few seconds matter most.",
+  "category": "Custom AI agents",
+  "takeaway": "To make an AI voice sound more human, fix the first few seconds before anything else: slow the greeting down, add a short breath between phrases, and don't ask \"how's it going?\" unless the agent waits for the answer. Then write the script for the ear, with short turns, contractions and one question at a time, pick a voice that fits the caller it's supposed to be, and test it on a real phone line with the people who will approve it.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: fix the first five seconds",
+      "paragraphs": [
+        "To make an AI voice sound more human, start with the opening line. That's where most people decide they're talking to a machine. Slow the greeting down, put a short breath between the hello and the reason for the call, and make the voice wait for an answer when it asks a question.",
+        "In one voice agent build we worked on, the logic was solid and the middle of the call sounded fine. Every listener still flagged the same thing: a bit of \"AI-ness\" right at the start. Once the opening sounded natural, the rest of the call held up, because by then the conversation was making sense and the listener had stopped checking.",
+        "So spend your tuning time where it counts. Get the greeting right first, then work on the rest."
+      ]
+    },
+    {
+      "id": "your-habits-end-up-in-the-agent",
+      "title": "Check whose speech habits the agent copied",
+      "paragraphs": [
+        "Voice agents pick up the habits of whoever wrote the script or recorded the samples. In that build, the person setting it up talks fast and always opens with \"Hi, how's it going?\" and then goes straight into what he wants without waiting. The agent did exactly the same thing. It sounded rushed, and it asked a question it didn't wait to hear answered, which is something real callers notice right away.",
+        "Read your script out loud and ask yourself:"
+      ],
+      "bullets": [
+        "Is this how the person the agent is supposed to be would talk, or how I talk?",
+        "Does it ask a greeting question and then keep going? If so, either wait for the reply or drop the question.",
+        "Is the pace right for the caller it's playing? An older caller and a younger caller shouldn't sound the same.",
+        "Are there phrases I say all the time that don't fit this character?"
+      ]
+    },
+    {
+      "id": "add-breaths-and-pauses",
+      "title": "Add breaths and pauses between phrases",
+      "paragraphs": [
+        "People take small breaths between thoughts. Text-to-speech voices don't unless you tell them to, so they run sentences together at a steady speed. That steady speed is a big part of what sounds fake.",
+        "Add a short pause between the greeting and the request, and between any two ideas in the same turn. Most voice platforms support pause or break tags (often SSML, like <break time=\"300ms\"/>). If yours doesn't, commas, periods and ellipses usually slow the voice down a little.",
+        "Don't overdo it. A pause in every sentence sounds as odd as no pauses at all. Put them where a person would naturally stop to breathe or think, then listen and adjust."
+      ]
+    },
+    {
+      "id": "write-for-the-ear",
+      "title": "Write the script the way people talk",
+      "paragraphs": [
+        "Most AI-generated scripts read like an email. Spoken out loud, that sounds stiff. These changes make the biggest difference:"
+      ],
+      "bullets": [
+        "Keep turns short. One or two sentences, then hand the conversation back.",
+        "Use contractions: \"I'm,\" \"you're,\" \"we'll,\" \"that's.\"",
+        "Ask one question at a time and wait for the answer before the next one.",
+        "Say numbers, dates and times the way people do: \"Tuesday the 14th,\" \"around two,\" phone numbers in groups.",
+        "Vary short acknowledgments like \"okay,\" \"got it\" and \"sure\" so it doesn't repeat the same word every turn.",
+        "Allow a little filler, like \"um\" or \"so,\" with a short pause after it. One here and there sounds natural. Several in a row sounds broken.",
+        "When the other person talks over the agent, it should stop and respond to what they said, not finish its sentence."
+      ]
+    },
+    {
+      "id": "copy-paste-instructions",
+      "title": "Instructions you can paste into your voice agent",
+      "paragraphs": [
+        "Add something like this to your agent's standing instructions, then edit it to fit the character and the call:",
+        "\"You're speaking on a phone call, not writing. Keep each turn to one or two short sentences. Use contractions. Start slowly and take a short pause after your greeting before you say why you're calling. If you ask how someone is doing, wait for their answer and respond to it before moving on. Ask one question at a time. Say numbers and times the way a person would. If the other person starts talking, stop and listen. Don't start two turns in a row with the same word.\"",
+        "Then add four or five example lines in the exact tone you want, written out word for word. Examples steer the agent much better than adjectives like \"friendly\" or \"casual.\""
+      ]
+    },
+    {
+      "id": "pick-the-right-voice",
+      "title": "Pick a voice that fits the caller",
+      "paragraphs": [
+        "The default voice on a platform is usually the one that sounds most like AI. Trying a few other voices is often the fastest improvement you'll get. In the build above, switching to a voice with more natural rise and fall in its tone made people say it sounded like a real person they knew.",
+        "Choose the voice for the person the agent is supposed to be: age, warmth, pace. Then listen to it reading your actual opening line, not a demo sentence. Check the volume and clarity too. A voice that sounds great on laptop speakers can turn quiet or muddy on a phone line."
+      ]
+    },
+    {
+      "id": "test-it-with-the-right-people",
+      "title": "Test it with the people who will approve it",
+      "paragraphs": [
+        "Play just the opening line for the people who get the final say, and ask one question: does this sound like a person? Their ears are fresher than yours. After hours of tuning, you stop being able to hear it.",
+        "Then set a stopping point. It's easy to spend days chasing a perfect voice. Once the opening passes, run a small number of real test calls and learn from how people actually respond. That tells you more than another round of tweaking.",
+        "Before you make real calls, check the rules where you're calling. Some places require you to say the caller is AI, and many limit automated calls. Build that into the script from the start."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want a voice agent that sounds like a real person?",
+    "description": "AIify It builds and co-manages custom AI agents, including voice agents, and tunes them with your team before they ever make a real call.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-07"
+  }
+}
