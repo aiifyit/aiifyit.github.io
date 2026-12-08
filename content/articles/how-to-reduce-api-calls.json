@@ -1,0 +1,95 @@
+{
+  "slug": "how-to-reduce-api-calls",
+  "title": "How to reduce API calls",
+  "description": "To reduce API calls, keep a local copy of the data your automations use and only ask the API for what changed since the last run. Here's how that works, plus a usage alert so you never hit the cap by surprise.",
+  "category": "Workflow automation",
+  "takeaway": "Most wasted API calls come from scripts that re-download the same history every time they run. Keep a local copy of that data, have every bot and dashboard read from it, and only ask the API for records that changed since the last successful run. Add a nightly check that compares your usage against the pace for the month, so you hear about a problem days before you hit the cap.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: stop asking for data you already have",
+      "paragraphs": [
+        "The fastest way to reduce API calls is to stop pulling the same data over and over. Keep a local copy of the records your automations use, and only ask the API for what's new or changed since the last time you asked.",
+        "That one change usually does more than every other trick combined. Most automations don't make too many calls because they're doing too much work. They make too many calls because every run starts from scratch and re-downloads history it already downloaded yesterday.",
+        "Then add a simple usage check that runs every night and tells you if you're on pace to go over your limit. That way you find out with weeks left in the month, not after the software has cut you off."
+      ]
+    },
+    {
+      "id": "why-you-hit-the-limit",
+      "title": "Why your automations blow through the API limit",
+      "paragraphs": [
+        "Most business software that offers an API, like your CRM, field-service system, or accounting tool, caps how many calls you can make per day or per month. Go over and you either pay overage fees or your integrations stop working until the limit resets.",
+        "Here's how it usually happens. You set up one AI bot that looks up a customer's service history before it answers a question. Then a script that summarizes call logs. Then a sales dashboard someone needed for a meeting. Each one was written to grab the full history for every record it touches, because that was the easiest way to make sure it had everything.",
+        "One of those is fine. Five of them, each running several times a day, each pulling years of history per customer, adds up fast. We saw exactly this at a company running several bots against its main business software: they went past the monthly cap, and when we looked, the bots were mostly re-downloading records that hadn't changed in months."
+      ]
+    },
+    {
+      "id": "keep-a-local-copy",
+      "title": "Step 1: Keep one local copy that every bot reads from",
+      "paragraphs": [
+        "Pull the full history once and store it in a database you control. That's your customer records, service history, call logs, whatever your automations actually use.",
+        "Then point every bot, script, and dashboard at that database instead of at the API. When your AI agent needs a customer's last ten service visits, it reads them from your copy. The API never hears about it.",
+        "This also fixes the one-off problem. When someone asks for a quick report or a new dashboard, it reads from the local copy too, so a single curious afternoon can't burn a week's worth of calls."
+      ]
+    },
+    {
+      "id": "only-pull-what-changed",
+      "title": "Step 2: Only ask the API for what changed since the last run",
+      "paragraphs": [
+        "Your local copy only helps if it stays current, and keeping it current is where most of the savings come from. Each time the sync runs, it should record when it last ran successfully. On the next run, it asks the API only for records created or updated after that time.",
+        "Anything older is already in your database, so there's no reason to fetch it again. Most APIs support this with a filter like \"modified since\" or \"updated after.\" If yours doesn't, you can often get close by only fetching records newer than the latest one you already have.",
+        "In the case above, changing the four heaviest scripts this way took them from roughly 900 calls per run to just over 100. That's about an 88% drop, without removing a single feature. The bots still had the full history. They just stopped downloading it every time."
+      ]
+    },
+    {
+      "id": "usage-alert",
+      "title": "Step 3: Add a nightly usage check against your monthly pace",
+      "paragraphs": [
+        "Don't rely on the software emailing you after you've already gone over. Set up a small job that runs every evening, counts how many calls you've used so far this week and month, and compares that to where you should be.",
+        "If your limit is 100,000 calls a month and you're at 60,000 on the 10th, you're way ahead of pace and something is wrong. The check should send that to whoever owns the automations, in Slack, email, or wherever your team actually looks, with enough detail to see which script is responsible.",
+        "Start it at the beginning of a billing period so the pacing math is clean. And log calls per script, not just the total, so when the alert fires you know where to look instead of guessing."
+      ]
+    },
+    {
+      "id": "other-ways",
+      "title": "Other ways to cut API calls",
+      "paragraphs": [
+        "Once the local copy and incremental sync are in place, these smaller changes help too:"
+      ],
+      "bullets": [
+        "Ask only for the fields you need. Many APIs let you pick fields or skip related records. Smaller requests sometimes mean fewer pages, and fewer pages mean fewer calls.",
+        "Use bulk or batch endpoints. Fetching 200 records in one request instead of 200 separate lookups is the same data for a fraction of the calls.",
+        "Use webhooks instead of polling. Rather than asking every five minutes whether anything changed, let the software notify you when it does, if it supports that.",
+        "Cache things that rarely change. Lists of service types, staff, price tables, and locations don't need a fresh lookup on every run.",
+        "Schedule heavy jobs. A big reconciliation can run once overnight instead of every time a record is touched."
+      ]
+    },
+    {
+      "id": "where-the-copy-lives",
+      "title": "Decide where the local copy lives",
+      "paragraphs": [
+        "A local copy of customer data is still customer data, so treat it that way. It's fine to start quick, even on the same machine your bot runs on, just to stop the bleeding. But plan to move it to a proper shared database with backups and access controls.",
+        "Decide who and what can read it, make sure it's included in your backups, and keep it in sync rather than letting it quietly go stale. A copy that's six weeks out of date will give your AI agents wrong answers, which is worse than a slow one."
+      ]
+    },
+    {
+      "id": "check-yours",
+      "title": "How to check your own automations",
+      "paragraphs": [
+        "List every bot, script, dashboard, and integration that talks to the API. For each one, ask two questions: does it pull full history or only what changed, and does it read from a shared copy or go straight to the API?",
+        "Anything that pulls full history straight from the API on every run is where your calls are going. Fix the heaviest ones first. You'll usually find that a handful of scripts account for most of your usage."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want automations that don't burn through your API limits?",
+    "description": "AIify It builds custom AI agents and workflow automations that keep a synced copy of your business data, only pull what changed, and warn you before usage gets out of hand.",
+    "label": "Explore workflow automation",
+    "href": "/services/workflow-automation/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-08"
+  }
+}
