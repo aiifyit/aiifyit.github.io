@@ -1,0 +1,89 @@
+{
+  "slug": "google-ads-clicks-but-no-conversions",
+  "title": "Google Ads clicks but no conversions",
+  "description": "If Google Ads shows clicks but no conversions, first prove your form and call tracking actually fires. Then check search terms, ad-to-page match, mobile speed, and test a call-only landing page against your form page.",
+  "category": "Sales operations",
+  "takeaway": "When Google Ads shows clicks but no conversions, start by testing your tracking: submit the form and tap the call button yourself and confirm Google Ads records both. If tracking works, look at the search terms you're paying for, whether the page matches the ad, and how fast it loads on a phone. Then test a call-only version of the page with no form against your current page, track whether calls get answered, and make sure you have enough clicks before you call a winner.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: check tracking first, then the page",
+      "paragraphs": [
+        "If Google Ads shows clicks but no conversions, there are two possible problems. Either people are contacting you and Google Ads isn't counting it, or people really are landing on your page and leaving. You fix them in that order.",
+        "First, prove your tracking works. Fill out your own form and tap your own call button from your phone, then check that Google Ads records both. If it does, the problem is the traffic or the page. Look at the search terms you're paying for, make sure the page says the same thing the ad promised, check how fast it loads on a phone, and test a version of the page that asks for a phone call instead of a form."
+      ]
+    },
+    {
+      "id": "a-real-example",
+      "title": "What this looks like in practice",
+      "paragraphs": [
+        "Here's a campaign we looked at recently. A local service business ran a small search campaign in one metro area. It got 171 clicks for about $50, which is cheap traffic. Nobody filled out the form. Not one person. One visitor tapped the call button to call the office, and nobody could say whether that call was answered or what time it came in.",
+        "That pattern tells you a lot. People were interested enough to click, and at least one wanted to talk. But the form, which was the main thing the page asked for, got ignored completely. So the next move was to build a second version of the page with no form at all, just a big button to call, and test it against the original."
+      ]
+    },
+    {
+      "id": "prove-tracking-works",
+      "title": "Step 1: Prove your tracking actually works",
+      "paragraphs": [
+        "Before you change anything on the page, make sure zero conversions really means zero. Plenty of campaigns get leads that never show up in Google Ads because the tracking is broken.",
+        "Go to Goals, then Conversions, in Google Ads and check that you have a conversion action for each way people reach you: form submissions, calls from the ad, and taps on the call button on your page. Each one you care about should be set to Primary, or it won't show in your main Conversions column or feed automated bidding.",
+        "Then test it yourself. Click your own ad or open your landing page with a test click ID added to the address, submit the form, and tap the call button. Use Google's Tag Assistant to watch whether the conversion tags fire. Check that auto-tagging is on and that no redirect strips the click ID off the address before the page loads. Give it a few hours, since Google Ads reports conversions with a delay and books them on the date of the click.",
+        "Finally, compare against reality. If your office got calls or emails from people who said they found you on Google, and Google Ads shows nothing, you have a tracking problem, not a demand problem."
+      ]
+    },
+    {
+      "id": "check-traffic-and-page",
+      "title": "Step 2: Check what you're paying for and where it lands",
+      "paragraphs": [
+        "Open the search terms report and read the actual searches that triggered your ads. Cheap clicks are often cheap because they're the wrong people: someone looking for a job, a do-it-yourself guide, or a service you don't offer. Add those as negative keywords.",
+        "Next, put the ad and the landing page side by side. If the ad says one specific thing, like a seasonal service or a price, the first screen of the page should say that same thing in the same words. If people land on a generic homepage, they have to go hunting, and most won't.",
+        "Then load the page on your phone over a normal cell connection. Most local searches happen on a phone. If the page takes more than a few seconds, or the call button and form are below a wall of text, you're paying for clicks from people who leave before they see what you want them to do."
+      ]
+    },
+    {
+      "id": "test-call-only-page",
+      "title": "Step 3: Test a call-only page against your form page",
+      "paragraphs": [
+        "Forms ask for effort. Someone on a phone with a problem they want handled today often doesn't want to type their name, address and a description into little boxes and then wait for you to get back to them. They'd rather tap a button and talk to a person.",
+        "So build a second version of your landing page with no form. Put your phone number in a large tap-to-call button near the top, repeat it lower down, and keep the rest of the page focused on why they should call you. Then split the traffic between the two pages, either with an ad variation in Google Ads or with your landing page tool's split-test feature, so both run at the same time against the same kind of searcher.",
+        "Track the call button tap as its own conversion, and track calls from the ad itself too. Now you're comparing the two versions on the thing that matters: how many people reached out."
+      ]
+    },
+    {
+      "id": "track-the-calls",
+      "title": "Step 4: Track whether the calls get answered",
+      "paragraphs": [
+        "In the example above, one person tapped the call button, and nobody knew if anyone picked up. That's a real gap. A call-only page only works if someone answers the phone, and a tapped button doesn't tell you that.",
+        "Use a call tracking number on the page, or Google's call reporting on the ad, so every call is logged with the time it came in, how long it lasted, and whether it was answered or went to voicemail. If calls come in at lunch or after five and go unanswered, the page isn't your problem. Your phone coverage is.",
+        "This is a good place for a simple automation. Every call and form fill can be logged in your CRM with the campaign it came from, and a missed call can send an alert or a text to whoever is on duty so someone calls back within minutes, while the person is still looking."
+      ]
+    },
+    {
+      "id": "lead-with-what-sets-you-apart",
+      "title": "Don't lead with a rating that loses the comparison",
+      "paragraphs": [
+        "A lot of landing pages put the star rating front and center. That works when you're the highest rated business in your area. When you're not, it backfires. If you have 4.5 stars and your biggest competitor has 4.9, putting your rating up top just reminds people to compare, and most people pick the higher number.",
+        "Lead instead with what you do differently. One approach that works well is education: tell people how to tell a good provider from a bad one, and make sure your way of working passes that test. A short video or a few plain bullets explaining what to look for gives the visitor a reason to call you that a star rating can't. Meanwhile, work on getting more reviews from your happiest customers so the rating catches up."
+      ]
+    },
+    {
+      "id": "enough-data",
+      "title": "Make sure you have enough data before you decide",
+      "paragraphs": [
+        "Be careful about reading too much into a small test. 171 clicks with no form fills is a strong hint that the form isn't working, but when you split that traffic in two and one page gets two calls and the other gets one, that's not a winner. It's noise.",
+        "A small service area and the end of a season both limit how much traffic you can buy. If that's your situation, run the test long enough to get a meaningful number of conversions on each version, or run it again when demand picks back up. Use the small test to rule out obvious problems, like broken tracking or an ignored form, and save the fine-tuning for when you have the volume to back it up."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want every ad click, call and form tied to a customer?",
+    "description": "AIify It builds and co-manages integrations that connect your ad accounts, landing pages, call tracking and CRM, so every lead keeps its source, missed calls trigger a fast callback, and you can see which campaigns turn into paying customers.",
+    "label": "Explore workflow integration",
+    "href": "/services/workflow-integration/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-09"
+  }
+}
