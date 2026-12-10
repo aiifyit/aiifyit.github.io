@@ -1,0 +1,99 @@
+{
+  "slug": "using-ai-for-rfp-responses",
+  "title": "Using AI for RFP responses",
+  "description": "Use AI to read the whole RFP, list every deadline and required form, and draft answers from a library of your own past responses. A person then checks pricing, legal terms, and commitments. Here's how that works step by step.",
+  "category": "Workflow automation",
+  "takeaway": "The useful way to use AI for RFP responses is not to ask a chatbot to write the proposal. Have AI read the full RFP, pull out every deadline, form, and question into a checklist, and draft each answer from a library of your own past responses, with a note on where each answer came from. A person adjusts the estimates, checks pricing, legal terms, and commitments, and submits. One services company we talk with went from about 40 hours per RFP to about 5 this way.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: let AI do the reading, sorting, and first drafts",
+      "paragraphs": [
+        "Using AI for RFP responses works best when you split the job in two. AI handles the parts that are slow but predictable: reading a 90-page RFP, finding every deadline and required form, and drafting answers to the questions. You handle the parts that need judgment: the price, the staffing, the legal terms, and anything you're promising.",
+        "In practice that looks like this. You load the RFP. AI reads all of it and gives you a list of every due date, every form you have to fill out, and every question you have to answer. Then it drafts an answer to each question using your own past responses, not whatever it can make up. You review, fix, and submit.",
+        "The difference from pasting an RFP into ChatGPT is the library. If the AI drafts from answers you've already written and approved, the first draft is mostly right. If it drafts from nothing, it sounds confident and gets your own company wrong."
+      ]
+    },
+    {
+      "id": "what-it-looks-like",
+      "title": "What this looks like at a company that does it every week",
+      "paragraphs": [
+        "A services company we talk with bids on public-sector contracts constantly. They usually have several bids open at once. They used to track opportunities in email, which made it hard to tell what had been looked at, what was passed on, and what was in progress.",
+        "They moved all of it onto one simple screen. Every opportunity is there with its status: ones the system filtered out, ones the team decided to pass on, and ones they're bidding on. Each morning an automated search pulls new listings from a bid-listing service using their industry codes and fit criteria, so most of what shows up is worth a look. A few sources have no API, so an agent checks those sites' public listings through the web page instead.",
+        "When they decide to bid, someone presses a convert button. From there, AI reads the whole RFP, lists every deadline and every form, and takes a first pass at answering the questions. By their own estimate, they went from about 40 hours per RFP to about 5. Large, complicated bids still take longer than that, but the hours go to the hard parts instead of retyping."
+      ]
+    },
+    {
+      "id": "step-1-extract",
+      "title": "Step 1: Have AI turn the RFP into a checklist",
+      "paragraphs": [
+        "Before any writing happens, have AI read the full RFP, including attachments and addenda, and pull out a structured list. You want:"
+      ],
+      "bullets": [
+        "Every date: questions due, pre-bid meetings, site visits, submission deadline, and how long your pricing has to stay valid.",
+        "Every required form and attachment, with where it's found in the document.",
+        "Every question or requirement you have to respond to, numbered the way the RFP numbers them.",
+        "Format rules: page limits, file types, how to submit, and what gets a bid thrown out, like a missing signature or a late upload.",
+        "The evaluation criteria, so you know which answers carry the most weight."
+      ]
+    },
+    {
+      "id": "step-2-library",
+      "title": "Step 2: Build a library of your past answers for AI to draft from",
+      "paragraphs": [
+        "This is the part that makes the drafts usable. Gather your best past responses: winning proposals, standard answers about your company, insurance and safety details, staff qualifications, references, and any industry standards you work to. Put them somewhere the AI can search.",
+        "When a new question comes in, the AI looks up the closest past answers and drafts from those. A lot of RFP questions are repeats or near-repeats of things you've answered ten times, and some of them aren't very thoughtful questions. Let the library handle those so your people spend their time on the few that actually decide the bid.",
+        "The company above found their drafts got better over time as they improved the library. That's normal. The first month the library is thin and you edit a lot. After a dozen bids, most answers need light changes."
+      ]
+    },
+    {
+      "id": "step-3-sources",
+      "title": "Step 3: Make the AI show where each answer came from",
+      "paragraphs": [
+        "Tell the AI to note the source for every drafted answer, like which past proposal or which document it pulled from. That way the reviewer can check a claim in seconds instead of wondering whether it's real.",
+        "Just as important, tell it what to do when there's no good match. It should write something like \"No approved answer found\" and list the closest sources, not invent an answer that sounds right. A blank you can see is much safer than a wrong answer you don't notice. Those gaps become your list of questions for the person who actually knows the answer."
+      ]
+    },
+    {
+      "id": "step-4-estimates",
+      "title": "Step 4: Let AI do the first estimate, then adjust it yourself",
+      "paragraphs": [
+        "Staffing and pricing math is a good place for AI to save time, as long as a person makes the final call. Give it your rules of thumb, and it can work out a first estimate from the RFP details. For a facilities contract, that might mean working out the number of staff from the square footage.",
+        "At the company above, the AI might come up with five people. Someone who knows the work looks at it and says it's really six, because of quirks in that particular building. Changing one number takes five minutes. Building the estimate from scratch and keying it in used to take a couple of hours per opportunity."
+      ]
+    },
+    {
+      "id": "what-people-check",
+      "title": "What a person should always check before you submit",
+      "paragraphs": [
+        "AI should never submit an RFP response on its own. Before anything goes out, someone on your team should review:"
+      ],
+      "bullets": [
+        "Pricing and staffing numbers, since these are binding once you submit.",
+        "Legal terms, insurance, and anything that reads like a contract commitment.",
+        "Certifications, licenses, and compliance statements. Only claim what you can prove.",
+        "Deadlines and service levels you're agreeing to.",
+        "The checklist from Step 1, checked line by line against the final response, so no required form or question is missing."
+      ]
+    },
+    {
+      "id": "keep-it-cheap",
+      "title": "You don't need an expensive platform to start",
+      "paragraphs": [
+        "The company above runs this on a simple web app, a database, and a workflow automation tool. They chose that over a heavier hosted setup because it costs very little to run, and they can add or test a new step in a few minutes.",
+        "You can start even smaller. Pick your three best recent proposals, put them in one place, and run your next RFP through the checklist and draft steps. After you submit, add your final edited answers back into the library. That one habit is what makes every bid after it faster than the one before."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want RFP responses that start from your own best answers?",
+    "description": "AIify It builds workflow automations that read each RFP, list every deadline and required form, and draft answers from your past responses, so your team only reviews and decides.",
+    "label": "Explore workflow automation",
+    "href": "/services/workflow-automation/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-10"
+  }
+}
