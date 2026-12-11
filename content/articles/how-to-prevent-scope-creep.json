@@ -1,0 +1,113 @@
+{
+  "slug": "how-to-prevent-scope-creep",
+  "title": "How to prevent scope creep",
+  "description": "To prevent scope creep, put the original project on a visual phase-by-phase map, review it every week, and log every new request in a separate lane so it gets approved, priced, and scheduled on its own instead of quietly sliding into the build. Here's how to set that up.",
+  "category": "Workflow automation",
+  "takeaway": "Scope creep isn't stopped by saying no. It's stopped by making every addition visible. Draw the original build as a simple map of phases with a clear definition of done for each, walk through that map in every weekly meeting, and put anything new the client asks for in its own separate lane. The original build stays intact and gets signed off on its own, and each extra becomes its own decision: add it with more time or money, swap it for something, or save it for phase 2.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: keep the original build and the extras on separate tracks",
+      "paragraphs": [
+        "The most reliable way to prevent scope creep is to make it impossible to hide. Before work starts, put the agreed project on a one-page visual map broken into phases. Then, every time someone asks for something that isn't on that map, write it down in a separate lane next to the original build instead of folding it in.",
+        "Look at that map together every week. When the client can see the original build on one side and their new requests on the other, you don't have to argue about why the timeline moved or why there's an extra charge. They can see it for themselves.",
+        "You're not trying to refuse new ideas. You're making sure each one becomes a conscious decision, with its own time and cost, instead of a favor that quietly eats your schedule."
+      ]
+    },
+    {
+      "id": "why-it-happens",
+      "title": "Why scope creep happens, especially on AI and automation projects",
+      "paragraphs": [
+        "Scope creep almost never shows up as one big change. It shows up as a string of small asks: \"Can it also send a text?\" \"Could it pull from the other spreadsheet too?\" \"While you're in there, can it handle refunds?\" Each one sounds like five minutes. Together they can double the project.",
+        "Automation projects get hit harder than most because the client usually doesn't know what's possible until they see the first piece working. The moment an automation saves them an hour, they think of ten more things it could do. That's a good sign, honestly. It means the project is working. But if nobody tracks those ideas, they land in the current build by default.",
+        "The other cause is memory. Three weeks in, nobody remembers exactly what was agreed. Without a shared picture of the original scope, every new request feels like it was always part of the plan."
+      ]
+    },
+    {
+      "id": "build-the-map",
+      "title": "Step 1: Draw the original build as a phase-by-phase map",
+      "paragraphs": [
+        "Make a simple visual roadmap of the project. It doesn't need special software. A slide, a whiteboard photo, or a shared doc with boxes and arrows works. What matters is that the whole build fits on one page and anyone can read it in a minute.",
+        "Break the work into phases in the order you'll deliver them. For an automation that handles incoming work orders, that might be: connect the inbox, pull out the details, create the job in the scheduling system, notify the right person, then test with real orders.",
+        "For each phase, write three things: what's included, what done looks like in plain words, and roughly when you expect to finish it. \"Done\" is the important one. \"New work order emails create a job with the customer name, address, and issue filled in\" is something both sides can check. \"Intake is automated\" is not."
+      ],
+      "bullets": [
+        "One page, with phases in delivery order.",
+        "For each phase: what's in it, what done means, and a target date.",
+        "Anything you're deliberately leaving out, listed as \"not in this build,\" so nobody assumes it's coming."
+      ]
+    },
+    {
+      "id": "separate-lane",
+      "title": "Step 2: Put every new request in its own lane",
+      "paragraphs": [
+        "Next to the original build, add a second lane for additions. Every time the client, or someone on your own team, asks for something that isn't in a phase box, it goes here. Not into the current phase, not into a side conversation, not into a promise on a call. Here.",
+        "Log each one with a few details so it can be decided on later:"
+      ],
+      "bullets": [
+        "What was asked for, in one sentence.",
+        "Who asked and when.",
+        "What it would add in time or cost, even a rough guess.",
+        "Status: proposed, approved, scheduled, or declined."
+      ]
+    },
+    {
+      "id": "why-separate-works",
+      "title": "Why keeping them separate does most of the work for you",
+      "paragraphs": [
+        "When additions sit in their own lane, the original build stays exactly what was agreed. You can finish it, test it, and get it signed off on its own terms, without the finish line moving every week.",
+        "It also takes the awkwardness out of the money conversation. You don't have to explain after the fact why the project ran long or try to talk someone into accepting a change order. The client has watched their own list of extras grow in front of them. When you say \"these four items add about two weeks,\" it's not a surprise. It's just the next decision.",
+        "And it protects the relationship. Clients rarely mind paying for more. What they mind is feeling ambushed. A visible list makes sure they never are."
+      ]
+    },
+    {
+      "id": "weekly-meeting",
+      "title": "Step 3: Walk through the map in every weekly meeting",
+      "paragraphs": [
+        "Open each weekly check-in with the map on screen. Start with the original build: which phase you're in, what got done since last week, and what's next. Then go to the additions lane: anything new that came in, and anything that needs a decision.",
+        "This gives every meeting the same structure, so you spend the time on decisions instead of figuring out where things stand. The client always knows what to expect next, and nobody has to rely on memory of what was agreed.",
+        "Update the map right after the meeting, while it's fresh. If a phase is done, mark it done. If an addition was approved, give it a phase and a date."
+      ]
+    },
+    {
+      "id": "say-yes-without-derailing",
+      "title": "How to say yes to extras without derailing the project",
+      "paragraphs": [
+        "Most additions are good ideas, so you want a way to say yes that doesn't wreck the timeline. For each approved item, pick one of these:"
+      ],
+      "bullets": [
+        "Add it with more time or money. Price it, adjust the dates, and get a clear yes before starting.",
+        "Swap it. If the budget or deadline is fixed, trade the new item for something in the original build of similar size.",
+        "Save it for phase 2. Finish and hand off the original build first, then start a second round with the best additions already scoped.",
+        "Decline it. Some ideas don't fit. Mark them declined with a one-line reason so they don't keep coming back."
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "A quick checklist to prevent scope creep on your next project",
+      "bullets": [
+        "Before kickoff, put the whole build on a one-page phase map with a plain definition of done for each phase.",
+        "List what's not included, out loud and in writing.",
+        "Create a separate lane for additions and log every new ask there, no exceptions.",
+        "Give each addition a rough time or cost and a status.",
+        "Review the map at the start of every weekly meeting.",
+        "Get each phase signed off as it's finished, against its original definition.",
+        "Decide on each addition: add with time or money, swap, phase 2, or decline."
+      ],
+      "paragraphs": [
+        "None of this takes long. The map is an hour of work at the start and a few minutes a week after that. In return, you get a project that finishes when you said it would, a client who understands every change, and a ready-made list for the next phase."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want an automation project with a clear plan from day one?",
+    "description": "AIify It builds custom AI agents and workflow automations with a phase-by-phase build map, weekly check-ins, and new ideas tracked separately so the original build ships on time.",
+    "label": "Explore workflow automation",
+    "href": "/services/workflow-automation/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-11"
+  }
+}
