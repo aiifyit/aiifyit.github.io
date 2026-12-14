@@ -1,0 +1,88 @@
+{
+  "slug": "how-to-stop-ai-from-hallucinating",
+  "title": "How to stop AI from hallucinating",
+  "description": "AI makes things up when you ask it for something it doesn't have. Give it the source, make it quote from it, let it say \"not found,\" and check the quotes before anything ships.",
+  "category": "Custom AI agents",
+  "takeaway": "AI hallucinates when you ask it to produce something it doesn't actually have, so it fills the gap with something that sounds right. To stop it, give it the source material, tell it to answer only from that source, make it quote the exact lines it used, and give it a clear way to say \"not found\" instead of guessing. In an automation, add a simple check that every quote really appears in the source, make the inputs readable, and keep a person reviewing anything that goes to a client.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: make it pull, not invent",
+      "paragraphs": [
+        "You stop AI from hallucinating by taking away its reasons to guess. Give it the actual source (the document, email, or data), tell it to answer only from that source, require it to quote the lines it used, and tell it exactly what to write when the answer isn't there.",
+        "Paste this in front of your request, along with the source material: \"Use only the material I've provided. For every fact you give me, include the exact sentence from the source it came from. If the answer isn't in the material, write NOT FOUND for that item. Do not fill gaps with general knowledge or guesses.\"",
+        "That works in ChatGPT, Claude, or Grok, and it works the same way inside an automation or AI agent. The automation version just adds a check in code so nothing made up slips through."
+      ]
+    },
+    {
+      "id": "why-ai-makes-things-up",
+      "title": "Why AI makes things up in the first place",
+      "paragraphs": [
+        "An AI model is built to produce a complete, fluent answer. When you ask for five highlights and the document only supports three, it doesn't stop at three. It writes two more that sound like the first three. When you ask for a number that isn't in front of it, it writes a number that looks reasonable.",
+        "It isn't lying on purpose. It just treats \"give me a complete answer\" as more important than \"only say what you know,\" unless you tell it otherwise. Most hallucinations come from that gap between what you asked for and what it actually has."
+      ]
+    },
+    {
+      "id": "a-real-example",
+      "title": "A real example: highlights that weren't in the proposal",
+      "paragraphs": [
+        "Here's a case from an automation we worked on. It read vendor proposals that came in by email and built a client-ready slide deck comparing the options. Early on, the AI wrote its own \"highlights\" for each proposal. Some were accurate. Others were generic selling points that sounded fine but weren't in the proposal at all.",
+        "The fix wasn't a smarter model. It was changing the job. Instead of writing highlights, the AI had to pull them straight out of the proposal, word for word or close to it, with each one tied back to where it came from. If something the deck needed wasn't there, like a photo or a figure, the automation flagged it as missing so a person could add it, instead of letting the AI fill it in.",
+        "Some of the guessing came from inputs it couldn't read. Key details were sitting inside small photos in the proposals. Once the automation enlarged those images before reading them, the AI could actually see the details instead of filling them in. The result was decks with nothing made up and fewer steps where a person had to go back and fix things."
+      ]
+    },
+    {
+      "id": "techniques-that-work",
+      "title": "Seven techniques that actually reduce hallucinations",
+      "paragraphs": [
+        "Each of these closes off one way the AI ends up guessing. Use as many as the job calls for:"
+      ],
+      "bullets": [
+        "Give it the source. Paste the document, attach the file, or connect the data. If the answer has to come from its memory of the internet, expect guesses.",
+        "Say \"only from this material.\" Without that line, the AI will mix in general knowledge and you can't tell which parts came from where.",
+        "Require quotes or citations. Asking for the exact sentence behind each claim forces it to find support first. Claims it can't support tend to drop out.",
+        "Give it permission to say \"not found.\" Tell it the exact word to use, like NOT FOUND or a blank cell. An AI that's told every field must be filled will fill every field.",
+        "Extract first, write second. Run one step that only pulls facts out of the source into a list or table. Run a second step that writes from that list and nothing else. Writing is where invention creeps in, so keep it away from the raw source.",
+        "Make the input readable. Enlarge small images, convert scans to clean text, and split very long documents into parts. If the AI can't read something clearly, it will guess at it.",
+        "Ask for less creativity. \"Summarize what the proposal says about pricing\" invites less invention than \"write compelling highlights.\" Ask for the facts, then do the polishing yourself or in a separate step."
+      ]
+    },
+    {
+      "id": "check-it-automatically",
+      "title": "In an automation, check the quotes in code",
+      "paragraphs": [
+        "When AI runs inside an automation, nobody is reading every answer as it's produced. So don't rely on the prompt alone. Add a simple check: for every quote the AI returns, search the source text for it. If the quote isn't there, the claim gets rejected or sent for review.",
+        "This doesn't need AI at all. It's a plain text match, the same as pressing Ctrl+F in the document. Allow for small differences like extra spaces or punctuation, but if the words aren't in the source, the claim doesn't ship.",
+        "Pair that with flags for anything marked NOT FOUND. Instead of a hole nobody notices, you get a clear list of what's missing and where, so a person can fill it in fast."
+      ]
+    },
+    {
+      "id": "keep-a-person-on-client-facing-work",
+      "title": "Keep a person on anything that goes to a client",
+      "paragraphs": [
+        "These steps cut hallucinations way down, but they don't make them impossible. For anything a customer, client, or regulator will see, keep a human review step before it goes out.",
+        "The good news is that review gets much faster. When every claim has a quote next to it and every gap is flagged, the reviewer isn't rereading the whole source. They're checking a short list and filling in the blanks."
+      ]
+    },
+    {
+      "id": "copy-this-prompt",
+      "title": "A prompt you can copy",
+      "paragraphs": [
+        "Paste this, then add your source material below it:",
+        "\"You are extracting facts from the document below. Use only this document. Return a table with three columns: the item, the answer, and the exact sentence from the document that supports it. If the document doesn't answer an item, write NOT FOUND in the answer column and leave the quote blank. Do not use outside knowledge, do not estimate, and do not reword numbers. Items: [list what you need].\"",
+        "Once you have that table, ask for the summary, email, or slide text in a second message, and tell it to use only what's in the table. That two-step habit, pull first and write second, does more to stop hallucinations than any single magic phrase."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want AI automations you can trust with real documents?",
+    "description": "AIify It builds AI agents and automations that pull facts from your documents, flag what's missing, and keep a person in the loop where it counts.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-14"
+  }
+}
