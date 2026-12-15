@@ -1,0 +1,98 @@
+{
+  "slug": "how-to-improve-ocr-accuracy",
+  "title": "How to improve OCR accuracy",
+  "description": "To improve OCR accuracy, enlarge small images 2x to 4x, crop and straighten them, raise the contrast, use the original file when you can, and check every extracted value before you trust it.",
+  "category": "Workflow automation",
+  "takeaway": "To improve OCR accuracy, fix the image before anything reads it: enlarge small images two to four times, crop to the part you need, straighten it, and raise the contrast. When you can, skip OCR altogether by using the text already in the PDF or the sender's original file. If an AI model does the reading, tell it to answer \"not found\" rather than guess. Then check every value against simple rules and send anything missing or suspicious to a person.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: fix the image first, then check what comes out",
+      "paragraphs": [
+        "You improve OCR accuracy by giving the software a better image to read. Enlarge small images two to four times, crop to the part you need, straighten anything rotated or tilted, and raise the contrast. Better still, skip OCR when you can by using the PDF's real text or the sender's original file instead of a screenshot.",
+        "Then catch what slips through. If an AI model does the reading, tell it to answer \"not found\" instead of guessing. Check every extracted value against simple rules, like whether a date is real and falls in the range you asked for. Send anything missing or suspicious to a person, with a note saying exactly what's wrong."
+      ]
+    },
+    {
+      "id": "enlarge-small-images",
+      "title": "Step 1: Enlarge small images two to four times",
+      "paragraphs": [
+        "In a client's proposal-processing automation we built, vendor proposals arrive by email, and the automation pulls details like addresses, counts, dates and photos into a spreadsheet and a slide deck. A big problem was that the attached photos and images were often tiny, around 540 pixels wide, a fraction of what a phone camera captures. The AI couldn't read them or use them properly.",
+        "The fix: the automation now enlarges small images automatically before reading them. That made extraction work and cut how often a person had to step in. It has now run reliably across more than 200 real emails.",
+        "This works because OCR needs each letter to be a certain number of pixels tall, which is why the usual advice is to scan at 300 DPI or higher. In a small image, letters are too few pixels tall to tell a 5 from an S, and AI models hit the same wall. Enlarging can't add detail that was never captured, so it won't save a blurry photo. But it often rescues one that's sharp and just small.",
+        "Make it automatic: check each image's width and scale up anything under a cutoff you've tested on your own documents. Use a smooth resize setting like bicubic or Lanczos, not one that just makes the pixels bigger, and avoid AI \"enhance\" tools, which can redraw a blurry digit as a crisp, wrong one. Don't go huge, though. Many AI models shrink very large images to a maximum size before reading them, so enlarging ten times just gives you a bigger file."
+      ]
+    },
+    {
+      "id": "crop-straighten-contrast",
+      "title": "Step 2: Crop, straighten, and raise the contrast",
+      "paragraphs": [
+        "Next, clean the image up. Each of these removes a common cause of misread text:"
+      ],
+      "bullets": [
+        "Crop to what you need. If you want a table's total, send the table, not the whole page. That keeps logos and stamps from being misread as stray characters. And since many AI models shrink large images before reading them, a cropped table keeps detail it would lose as one corner of a full page.",
+        "Straighten it. OCR reads text line by line, so a sideways or noticeably tilted page throws it off. Turn on automatic rotation and straightening if your tool has it. Watch phone photos: many store which way is up as a tag inside the file, and software that ignores the tag reads them sideways.",
+        "Raise the contrast. Converting to grayscale and raising the contrast makes text darker and the background lighter, which helps with faint print, colored backgrounds and shadows. Overdo it and thin strokes vanish or letters run together.",
+        "Photograph paper with a scanning app, not the regular camera. It squares up the page, crops out the background and evens out the lighting."
+      ]
+    },
+    {
+      "id": "use-the-original-file",
+      "title": "Step 3: Use the original file, not a screenshot",
+      "paragraphs": [
+        "The most accurate OCR is the OCR you skip. A PDF exported from Word, a spreadsheet or accounting software usually contains the actual text, not a picture of it. Pull that text directly and you get exactly what's in the file. A screenshot turns it back into pixels for the software to guess at.",
+        "To check, select a sentence in the PDF and paste it somewhere. If it pastes as readable text, use that. If nothing selects, it's a scan and needs OCR. If you get gibberish, don't trust it.",
+        "Images get shrunk too, by screenshots, by pasting into documents and by some email and messaging apps. If one is still too small after enlarging, ask the sender for the original file or full-size photo. For people who send you documents regularly, say it once: send originals, not scans, screenshots or photos of a screen."
+      ]
+    },
+    {
+      "id": "say-not-found-instead-of-guessing",
+      "title": "Step 4: Tell the AI to say \"not found\" instead of guessing",
+      "paragraphs": [
+        "A vision-capable AI model, one that accepts images and not just text, reads in context, so it can handle tables, handwriting and charts that plain OCR struggles with. The catch is how it fails. Plain OCR often gives you garbled characters you can spot. An AI model may give you a clean, believable value that's wrong.",
+        "So tell it what to do when it can't read something. In ChatGPT or in an automation, add an instruction like: \"Return these fields: [list them]. Copy each value exactly as it appears. If a field isn't in the image, write NOT FOUND. If it's there but you can't read it clearly, write UNREADABLE. Do not guess or estimate.\"",
+        "Those two answers lead to different fixes: NOT FOUND means asking the sender, and UNREADABLE means getting a better image. Apply the same rule to summaries. In the proposal automation, highlights were pulled only from the proposal itself, never invented."
+      ]
+    },
+    {
+      "id": "check-every-value",
+      "title": "Step 5: Check every value against simple rules",
+      "paragraphs": [
+        "Even from a clean image, some values come out wrong: an 8 read as a 3, a dropped decimal point, a day and month swapped. Simple checks catch many of these before anyone relies on them:"
+      ],
+      "bullets": [
+        "Is it valid? June 31 doesn't exist, and a phone number needs the right number of digits.",
+        "Does the math work? Line items should add up to the total.",
+        "Does it match what you asked for? In the proposal automation, the dates each vendor offered were checked against the dates requested, and anything outside that range was flagged.",
+        "Is it in the normal range? A quantity ten times bigger than usual, or a price with an extra zero, deserves a second look."
+      ]
+    },
+    {
+      "id": "flag-whats-missing",
+      "title": "Step 6: Flag exactly what's missing and send it to a person",
+      "paragraphs": [
+        "When a value comes back NOT FOUND or UNREADABLE, or fails a check, don't let the automation guess or quietly move on. Route it to a person with a note saying exactly what's wrong.",
+        "In the proposal automation, when photos the deck needed couldn't be found, a hover note in the spreadsheet listed which ones were missing, so whoever reviewed it knew exactly what to chase. \"Total on page 3 unreadable\" tells someone what to do. \"Needs review\" makes them start over."
+      ]
+    },
+    {
+      "id": "test-with-real-documents",
+      "title": "Test with your messiest real documents",
+      "paragraphs": [
+        "Don't judge an OCR setup on a few clean samples. Run a few dozen real documents through it the way they actually arrive, including the worst ones: phone photos, forwarded screenshots, faxed pages, tables pasted in as pictures. Compare what comes out with what a person reads off the page.",
+        "Watch values buried in images or odd layouts. In the proposal automation, a count that sat inside a picture of a table was exactly the kind of value that can fail. Test fields like that hardest, and keep the documents that failed so you can rerun them whenever you change the prompt, the model or the image settings."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want automations that read documents and images accurately?",
+    "description": "AIify It builds workflow automations that clean up images before reading them, check every value they pull out, and flag anything missing for a person instead of guessing.",
+    "label": "Explore workflow automation",
+    "href": "/services/workflow-automation/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-15"
+  }
+}
