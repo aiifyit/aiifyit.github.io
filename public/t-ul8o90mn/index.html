@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RICH IS AMAZING</title>
+  <style>
+    /* Background steps once per second. The blink returns once every 2 seconds. Both stay under 3 flashes per second. */
+    :root {
+      --ink: #140018;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Comic Sans MS", "Comic Sans", Papyrus, cursive;
+      color: #fff200;
+      background: #ff00aa;
+      animation: rainbow 6s steps(6, end) infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes rainbow {
+      0% { background: #ff00aa; }
+      16.6% { background: #ff5a00; }
+      33.3% { background: #c8ff00; }
+      50% { background: #00f0ff; }
+      66.6% { background: #7a00ff; }
+      83.3% { background: #ff2bd6; }
+      100% { background: #ff00aa; }
+    }
+
+    .construction {
+      height: 28px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #111 0 14px,
+        #ffe600 14px 28px
+      );
+      background-size: 40px 28px;
+      animation: stripe 2.4s linear infinite;
+    }
+
+    @keyframes stripe {
+      from { background-position: 0 0; }
+      to { background-position: 40px 0; }
+    }
+
+    .marquee {
+      overflow: hidden;
+      background: #000;
+      color: #39ff14;
+      border-top: 4px solid #fff200;
+      border-bottom: 4px solid #00fff0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 14s linear infinite;
+    }
+
+    .marquee-track span {
+      padding: 0.35rem 1.5rem;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2.4rem);
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .marquee.reverse .marquee-track {
+      animation-direction: reverse;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      min-height: calc(100vh - 8rem);
+      padding: 1.5rem 1rem 3rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      margin: 0.5rem;
+      padding: 0.85rem 1.1rem;
+      border: 6px ridge #00fff0;
+      background: #ff00aa;
+      color: #fff200;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      letter-spacing: 0.08em;
+      box-shadow: 8px 8px 0 #39ff14, -8px -8px 0 #ffe600;
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    h1 {
+      margin: 0.4rem auto;
+      max-width: 18ch;
+      font-family: Impact, "Arial Black", "Comic Sans MS", fantasy;
+      font-size: clamp(4.2rem, 16vw, 11rem);
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: 0.02em;
+      color: #ff2bd6;
+      -webkit-text-stroke: 3px #d6ff00;
+      text-shadow:
+        8px 8px 0 #00fff0,
+        -6px -6px 0 #ffe600,
+        0 0 12px #fff;
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-34px) rotate(2deg); }
+    }
+
+    .blink {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.2rem 0.7rem;
+      background: #111;
+      color: #fff200;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2.6rem);
+      letter-spacing: 0.14em;
+      animation: blink 2s steps(2, end) infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+
+    .copies {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 1.4rem auto 0;
+      max-width: 70rem;
+    }
+
+    .copy {
+      padding: 0.55rem 0.8rem;
+      border: 4px dashed #fff;
+      background: #111;
+      color: #00fff0;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+      letter-spacing: 0.06em;
+      text-shadow: 3px 3px 0 #ff2bd6;
+    }
+
+    .copy:nth-child(1) { transform: rotate(-8deg); background: #39ff14; color: #140018; }
+    .copy:nth-child(2) { transform: rotate(6deg); background: #ffe600; color: #140018; }
+    .copy:nth-child(3) { transform: rotate(-3deg); background: #ff2bd6; color: #fff200; }
+    .copy:nth-child(4) { transform: rotate(9deg); background: #00fff0; color: #140018; }
+
+    .geocities {
+      margin: 1.6rem auto 0;
+      max-width: 46rem;
+      padding: 0.9rem 1rem 1.1rem;
+      border: 8px ridge #ffe600;
+      background: #000080;
+      color: #fff;
+      box-shadow: 0 0 0 6px #ff00aa, 0 0 0 12px #39ff14;
+    }
+
+    .geocities p {
+      margin: 0.35rem 0;
+      font-size: 1.15rem;
+    }
+
+    .counter {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      background: #000;
+      color: #39ff14;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.35rem;
+      letter-spacing: 0.18em;
+      border: 3px inset #39ff14;
+    }
+
+    .sparkle {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      color: #fff;
+      text-shadow: 0 0 8px #fff200, 0 0 16px #ff2bd6;
+      font-size: 2rem;
+      animation: twinkle 2.4s steps(2, end) infinite;
+    }
+
+    .sparkle:nth-child(odd) { animation-delay: -1.2s; }
+
+    @keyframes twinkle {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.25; }
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      body {
+        background: #c000ff;
+        color: #fff200;
+      }
+
+      h1, .badge, .copy {
+        transform: none;
+      }
+
+      .marquee-track {
+        display: block;
+        width: auto;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .marquee-track span {
+        white-space: normal;
+      }
+
+      .sparkle, #confetti {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="sparkle" style="top:8%;left:6%" aria-hidden="true">✦</div>
+  <div class="sparkle" style="top:14%;right:8%" aria-hidden="true">★</div>
+  <div class="sparkle" style="top:42%;left:4%" aria-hidden="true">✧</div>
+  <div class="sparkle" style="top:58%;right:5%" aria-hidden="true">✦</div>
+  <div class="sparkle" style="bottom:18%;left:12%" aria-hidden="true">★</div>
+  <div class="sparkle" style="bottom:12%;right:14%" aria-hidden="true">✧</div>
+
+  <div class="construction" aria-hidden="true"></div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>★★★ RICH IS AMAZING ★★★ RICH IS AMAZING ★★★ RICH IS AMAZING ★★★ RICH IS AMAZING ★★★&nbsp;</span>
+      <span>★★★ RICH IS AMAZING ★★★ RICH IS AMAZING ★★★ RICH IS AMAZING ★★★ RICH IS AMAZING ★★★&nbsp;</span>
+    </div>
+  </div>
+
+  <main class="stage">
+    <div class="badge" aria-hidden="true">RICH IS AMAZING</div>
+    <h1>RICH IS AMAZING</h1>
+    <div class="blink" aria-hidden="true">RICH IS AMAZING</div>
+    <div class="copies" aria-hidden="true">
+      <div class="copy">RICH IS AMAZING</div>
+      <div class="copy">RICH IS AMAZING</div>
+      <div class="copy">RICH IS AMAZING</div>
+      <div class="copy">RICH IS AMAZING</div>
+    </div>
+    <div class="geocities">
+      <p>★ UNDER CONSTRUCTION SINCE 1999 ★</p>
+      <p>BEST VIEWED WITH NETSCAPE NAVIGATOR AND A SENSE OF WONDER</p>
+      <p>YOU ARE VISITOR NUMBER</p>
+      <div class="counter">000001</div>
+      <p>THANKS FOR SIGNING THE GUESTBOOK, RICH</p>
+    </div>
+  </main>
+
+  <div class="marquee reverse" aria-hidden="true">
+    <div class="marquee-track">
+      <span>RICH IS AMAZING · RICH IS AMAZING · RICH IS AMAZING · RICH IS AMAZING · RICH IS AMAZING ·&nbsp;</span>
+      <span>RICH IS AMAZING · RICH IS AMAZING · RICH IS AMAZING · RICH IS AMAZING · RICH IS AMAZING ·&nbsp;</span>
+    </div>
+  </div>
+  <div class="construction" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById("confetti");
+      var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext("2d");
+      var pieces = [];
+      var frame = 0;
+      var colors = ["#ff2bd6", "#d6ff00", "#00fff0", "#fff200", "#ff6a00", "#ffffff", "#7a00ff"];
+
+      function size() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function seed() {
+        pieces = [];
+        var count = Math.min(70, Math.max(24, Math.floor(window.innerWidth / 18)));
+        for (var i = 0; i < count; i++) {
+          pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            h: 4 + Math.random() * 7,
+            w: 6 + Math.random() * 10,
+            vy: 0.7 + Math.random() * 1.6,
+            vx: -0.7 + Math.random() * 1.4,
+            rot: Math.random() * Math.PI,
+            vr: -0.04 + Math.random() * 0.08,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function tick() {
+        if (motion.matches) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < pieces.length; i++) {
+          var p = pieces[i];
+          p.y += p.vy;
+          p.x += p.vx;
+          p.rot += p.vr;
+          if (p.y > canvas.height + 24) {
+            p.y = -24;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        frame = window.requestAnimationFrame(tick);
+      }
+
+      function stop() {
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function start() {
+        stop();
+        if (motion.matches) return;
+        size();
+        seed();
+        frame = window.requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("resize", function () {
+        if (!motion.matches) size();
+      });
+
+      if (typeof motion.addEventListener === "function") {
+        motion.addEventListener("change", start);
+      } else if (typeof motion.addListener === "function") {
+        motion.addListener(start);
+      }
+
+      start();
+    })();
+  </script>
+</body>
+</html>
