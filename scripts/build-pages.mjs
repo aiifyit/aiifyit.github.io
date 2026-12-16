@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, copyFile, readdir } from 'node:fs/promises';
 import { renderPage } from './page-template.mjs';
+import { renderPrivacyNotice } from './privacy-notice.mjs';
 import { renderHome } from './home-template.mjs';
 import { auditDirectory } from './content-audit.mjs';
 import { renderService } from './service-template.mjs';
@@ -35,6 +36,8 @@ for (const slug of ['about', 'privacy', 'terms']) {
   await mkdir(`dist/${slug}`, { recursive: true });
   await writeFile(`dist/${slug}/index.html`, renderPage(site, page, stylesheets));
 }
+await mkdir('dist/privacypolicy', { recursive: true });
+await writeFile('dist/privacypolicy/index.html', renderPrivacyNotice(site, stylesheets));
 function hiddenOfferShell(shell) {
   const title = 'Offer AI Agent Swarms Under Your Brand | AIify Partner Program';
   const description = 'Offer your clients done-for-them AI agent swarms under your brand. You keep the client and set the price. We co-manage the work behind you for a fixed fee.';

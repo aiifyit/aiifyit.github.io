@@ -9,6 +9,7 @@ const InquiryPage = lazy(() => import('./pages/InquiryPage'));
 const BookPage = lazy(() => import('./pages/BookPage'));
 const SowIntakePage = lazy(() => import('./pages/SowIntakePage'));
 const NewOfferPage = lazy(() => import('./pages/NewOfferPage'));
+const PrivacyNoticePage = lazy(() => import('./pages/PrivacyNoticePage'));
 
 function OfferLegacyRedirect() {
   const location = useLocation();
@@ -45,6 +46,9 @@ function App() {
           {/* Partner page uses OfferChrome; noindex, not in sitemap, robots.txt, or llms.txt. */}
           <Route path="/partner-program" element={<NewOfferPage />} />
           <Route path="/new-offer" element={<OfferLegacyRedirect />} />
+          {/* Fallback when the SPA shell is served instead of the static notice. */}
+          <Route path="/privacypolicy" element={<PrivacyNoticePage />} />
+          <Route path="/privacypolicy/" element={<PrivacyNoticePage />} />
           <Route path="*" element={<MarketingPage />} />
         </Routes>
       </Suspense>

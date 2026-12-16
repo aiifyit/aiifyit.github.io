@@ -235,7 +235,25 @@ for (const slug of ['about', 'privacy', 'terms']) {
     assert(html.indexOf('<h2>Engagement length and cancellation</h2>') < html.indexOf('<h2>Security</h2>'));
     assert(html.indexOf('<h2>Security</h2>') < html.indexOf('<h2>Contact</h2>'));
   }
-  for (const href of ['/about/', '/privacy/', '/terms/']) assert(html.includes(`href="${href}"`));
+  for (const href of ['/about/', '/privacypolicy/', '/terms/']) assert(html.includes(`href="${href}"`));
+  assert(!html.includes('href="/privacy/"'), `${slug} footer points at the privacy notice`);
+}
+{
+  const html = await readFile('dist/privacypolicy/index.html', 'utf8');
+  assertNoPartnerLink(html, '/privacypolicy/');
+  assert(!/noindex/i.test(html), '/privacypolicy/ stays indexable');
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  assert(html.includes('<h1>Privacy Notice</h1>'));
+  assert(html.includes('Effective YYYY-MM-DD'));
+  assert(html.includes(`rel="canonical" href="${site.url}/privacypolicy/"`));
+  assert(!html.includes('type="module"'), 'Privacy notice needs no app JavaScript');
+  assert.equal((html.match(/<table>/g) ?? []).length, 5);
+  assert(!html.includes('[Confirm'));
+  assert(!html.includes('Review memo'));
+  assert(!/will not load the LinkedIn Insight Tag/.test(html));
+  assert(sitemap.includes(`<loc>${site.url}/privacypolicy/</loc>`));
+  assert(sitemap.includes(`<loc>${site.url}/privacy/</loc>`));
+  for (const href of ['/about/', '/privacypolicy/', '/terms/']) assert(html.includes(`href="${href}"`));
 }
 for (const bot of ['robots', 'googlebot', 'bingbot']) {
   for (const html of [offer, offerRedirect]) assert(html.includes(`name="${bot}" content="noindex, nofollow"`));
