@@ -1,0 +1,107 @@
+{
+  "slug": "how-to-train-chatgpt-on-a-book",
+  "title": "How to train ChatGPT on a book",
+  "description": "You don't retrain ChatGPT. You upload the book to a Project or custom GPT and tell it to use that book as its playbook. Here's how to get a clean copy, what to paste, and how to test it.",
+  "category": "Custom AI agents",
+  "takeaway": "To train ChatGPT on a book, upload a clean digital copy of a book you own to a Project or custom GPT, then give it standing instructions to use the book as its main source, apply the book's method to your situation, name the chapter behind each recommendation, and say when the book doesn't cover something. Load the best five or six books on one narrow topic into a dedicated assistant, and test it with questions you already know the answers to.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: upload the book and tell ChatGPT how to use it",
+      "paragraphs": [
+        "You can't retrain the model behind ChatGPT from the app, and you don't need to. What people mean by \"train ChatGPT on a book\" is giving it the book as reference material and telling it to work from that book instead of from general internet knowledge. That takes about ten minutes.",
+        "Here's the basic setup. Get a digital copy of the book (PDF, EPUB or plain text). Create a Project in ChatGPT, or a custom GPT if you want to reuse it or share it, and upload the file there. Then add standing instructions that tell it to use the book as its main source, apply the book's method to your situation, and name the chapter each recommendation came from.",
+        "From then on, every chat in that Project or GPT can draw on the book. Ask \"How should I handle this pricing objection?\" and you get an answer built on the book's framework, with the chapter it came from, instead of a generic list of tips."
+      ]
+    },
+    {
+      "id": "get-a-clean-copy",
+      "title": "Step 1: Get a clean digital copy of the book",
+      "paragraphs": [
+        "Start with a book you own. If you bought the ebook, you likely already have a file, often an EPUB. If you only have a paper copy, use a book-scanning service. They cut the spine off, scan every page, and send you back a PDF. That's what we do for books we want an assistant to work from, and it beats photographing pages on your phone.",
+        "Before you upload anything, make sure the text is actually text. A scan that's only pictures of pages gives ChatGPT very little to work with. Ask the scanning service for a searchable PDF (one that's been run through OCR), or open the PDF and try to highlight and copy a sentence. If you can copy it, ChatGPT can read it.",
+        "If an EPUB won't upload or comes out garbled, convert it to PDF or plain text with a free ebook converter and upload that instead."
+      ]
+    },
+    {
+      "id": "project-or-custom-gpt",
+      "title": "Step 2: Put it in a dedicated Project or custom GPT, not a random chat",
+      "paragraphs": [
+        "You can drop a file into a single chat, but it only helps in that chat. For a book you want to keep using, give it a permanent home:"
+      ],
+      "bullets": [
+        "A Project is the quickest option. Files and instructions you add to the Project apply to every chat inside it. Use this when the assistant is just for you.",
+        "A custom GPT works the same way but can be reused and shared. Use this when your team should get the same book-based advice.",
+        "Give each one a single job. A \"sales negotiation coach\" built on negotiation books will give much sharper answers than one giant assistant holding every book you own. If two topics need different books, make two assistants."
+      ]
+    },
+    {
+      "id": "load-several-books",
+      "title": "Step 3: Load the five or six best books on one narrow topic",
+      "paragraphs": [
+        "One book gives you one author's view. Five or six of the best books on the same topic give the assistant a fuller playbook, and it can tell you where the authors agree and where they don't.",
+        "Keep the topic narrow. If you're selling a business, load books about selling a business, not general business books. When someone has written a book about your exact niche, get that one. A book written for your specific industry or situation will beat a general bestseller, because the advice already fits your problem.",
+        "If you're not sure which books are the best, ask ChatGPT for the most respected books on your exact topic and why, then check the list against reviews and people you trust before you buy."
+      ]
+    },
+    {
+      "id": "instructions-to-paste",
+      "title": "Step 4: Paste instructions that make it use the book",
+      "paragraphs": [
+        "Uploading the file isn't enough on its own. Without instructions, ChatGPT may answer from general knowledge and only glance at the book. Paste something like this into the Project or GPT instructions:",
+        "\"Use the uploaded books as your primary source for everything in this project. When I ask for advice, apply the books' frameworks to my specific situation instead of summarizing the books. For each recommendation, name the book and chapter it comes from. If the books don't cover my question, say so plainly, then give your best general answer and label it as not from the books. If the books disagree, tell me where and why.\"",
+        "Each part has a job. \"Primary source\" keeps it from drifting into generic advice. \"Apply to my situation\" gets you a plan instead of a book report. \"Name the book and chapter\" lets you check the advice against the source. \"Say so plainly\" stops it from making up something that sounds like the book. And \"where they disagree\" turns several books into a real second opinion."
+      ]
+    },
+    {
+      "id": "test-it",
+      "title": "Step 5: Test it before you rely on it",
+      "paragraphs": [
+        "Spend five minutes checking that it's really reading the book:"
+      ],
+      "bullets": [
+        "Ask a question you already know the book's answer to. If it gets it wrong, the file may not have uploaded cleanly or the instructions aren't strong enough.",
+        "Ask it to quote a specific passage from a specific chapter, then check the quote against the book.",
+        "Ask something the book doesn't cover. A good setup tells you the book doesn't address it instead of inventing a chapter.",
+        "Ask about a specific chapter by name. With long books, ChatGPT searches the files for the passages that look relevant instead of keeping every page in mind at once, so pointing it to a chapter gets you better answers."
+      ]
+    },
+    {
+      "id": "real-example",
+      "title": "A real example: a book-based advisor for selling a company",
+      "paragraphs": [
+        "In a recent working session, a business owner who was preparing to sell his company showed us something he'd already set up on his own: a ChatGPT project with a negotiation book's PDF loaded in, which he used to coach himself on his negotiation skills so he could use them in live conversations too.",
+        "We took the same idea further for the sale itself. We set up a separate assistant just for the company sale and loaded it with about five books on selling a business, one PDF and the rest EPUBs, plus the strategic-selling book we use for our own big deals. Now when he asks how to handle a buyer, a valuation question or a negotiation, the advice follows those books instead of whatever the internet says.",
+        "We run our own assistants the same way. One is built on more than a dozen books about real estate and short-term rentals, and it names the book and chapter behind every answer, so we can always check where the advice came from."
+      ]
+    },
+    {
+      "id": "limits-and-copyright",
+      "title": "Where this falls short",
+      "paragraphs": [
+        "It's not a perfect memory of the book. On long books it works from the passages it finds, so broad questions like \"what's everything this book says about pricing?\" can miss things. Narrow questions and chapter references work better.",
+        "It can still get things wrong. That's why the chapter references matter: when an answer is about something important, look it up.",
+        "Use books you own, keep the assistant for your own or your team's internal use, and don't share the files or the book's text outside it. Respect the author's copyright. You're using the book the way you'd use your own marked-up copy, not giving it away."
+      ]
+    },
+    {
+      "id": "books-as-agent-playbook",
+      "title": "Use books as the playbook for your business's AI agents",
+      "paragraphs": [
+        "The same setup works beyond ChatGPT. An AI agent that drafts proposals, preps you for sales calls or coaches your team can be given the books you trust as its playbook, alongside your own SOPs, price lists and past examples. The books give it the method. Your documents give it the specifics of how your business does things.",
+        "That's the difference between an assistant that sounds smart and one that gives advice you'd actually follow: it works from sources you picked, and it tells you which ones."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want an AI agent that works from the books and playbooks you trust?",
+    "description": "AIify It builds custom AI agents grounded in your chosen books, SOPs and business data, so their advice follows your methods and shows its sources.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-16"
+  }
+}
