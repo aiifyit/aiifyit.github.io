@@ -1,0 +1,89 @@
+{
+  "slug": "how-to-reduce-token-usage",
+  "title": "How to reduce token usage",
+  "description": "To reduce token usage, stop sending routine, repeatable work through the AI. Turn anything that runs the same way every time into a plain script, and only wake the AI when a step actually needs judgment. Here's the prompt to give your bot and the pattern to use.",
+  "category": "Custom AI agents",
+  "takeaway": "Most wasted tokens come from an AI agent doing the same routine steps with full reasoning every single time. Ask your bot which of its regular jobs could run as a script, turn those into scripts, and use the AI only where it has to read messy text and make a call. For anything that checks on a schedule, let a free script do the checking and wake the AI only when something new shows up.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: stop paying the AI to do script work",
+      "paragraphs": [
+        "The biggest way to reduce token usage is to take routine work away from the AI. If a job follows the same steps every time, it should be a script. A script costs you nothing to run. The AI should only get involved when something needs actual reasoning, like reading a free-form message and deciding what it means.",
+        "Here's the rule of thumb: if something has to happen twice, automate it. Then ask one question about it. Does this step need judgment, or is it just following rules? If it's \"when X happens, do Y,\" that's if-then logic, and if-then logic doesn't need AI. Save the AI for the steps where it has to think.",
+        "Once you've set that up, the AI wakes up less often, reads less each time, and you stop running into usage limits or getting pushed to a bigger plan."
+      ]
+    },
+    {
+      "id": "why-agents-burn-tokens",
+      "title": "Why your AI agent burns through tokens",
+      "paragraphs": [
+        "When you ask an AI agent to handle a recurring task, it usually just does it the way it did it the first time: by reasoning through every step. It reads the instructions, looks at the data, figures out what to do, and does it. Then it does all of that again on the next run, and the one after that.",
+        "The agent isn't trying to save you tokens. It's trying to finish the task. So it brute-forces the same work with the AI every time, even when the steps never change. You pay for that reasoning on every run, and it adds up fast once you have a few bots running every day.",
+        "The more you lean on AI for everything, the sooner you hit your plan's limits. Usually the fix isn't a bigger plan. It's moving the repeat work somewhere cheaper."
+      ]
+    },
+    {
+      "id": "the-prompt-to-paste",
+      "title": "The prompt to give your bot",
+      "paragraphs": [
+        "You don't have to audit everything yourself. Your bot knows what it does on a regular basis, so ask it. Paste something like this:",
+        "\"I want to be more token efficient. Go through the tasks you do on a regular basis. For each one, tell me whether it could run as a script instead of you reasoning through it every time. List the ones that could, what the script would do, and which steps still need you to make a judgment call. Then write the scripts for the easy ones.\"",
+        "Some AI agents will write scripts for routine jobs on their own when most of a task can be scripted, but it doesn't hurt to tell yours to. Make it a standing rule: whenever you notice you're doing the same steps the same way every time, write a script for it instead.",
+        "Give the list a quick look before it builds anything. You're checking that it isn't scripting a step that really does need judgment, and that it isn't keeping the AI on a step that's pure copy and paste."
+      ]
+    },
+    {
+      "id": "script-wakes-the-ai",
+      "title": "Let a script do the checking and wake the AI only when needed",
+      "paragraphs": [
+        "This is the pattern that saves the most. Lots of bots run on a timer: every 15 minutes they wake up to check whether something new came in, like a new review, a new form fill, or a new email. Every time the bot wakes up, it burns tokens, even when there's nothing to do.",
+        "Flip it around. Have a script check every 15 minutes instead. The script is free. If nothing new is there, it stops, and you've spent zero tokens. If something new did come in, the script wakes the AI and hands it just that one new item to deal with.",
+        "That gives you the same result, but most checks now cost nothing. The AI only runs when there's real work to do, and it starts with a small, specific job instead of the whole picture."
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Examples of work that should be a script",
+      "paragraphs": [
+        "Here are common jobs where you're probably paying for AI you don't need:"
+      ],
+      "bullets": [
+        "Templated follow-ups. If you send the same thank-you or review request every time a customer leaves a five-star review, the AI doesn't need to write anything. A script can send the template. Whether you want a fresh AI-written message every time is a business decision, but for most follow-ups the template is fine.",
+        "Dashboards and reports. If you have API access to the data, a dashboard is just taking numbers in, doing math, and putting them somewhere else. That's an easy script, and it never needs to call the AI.",
+        "Keyword screening. Say you want to catch any customer text that mentions an injury. A script can watch for words like \"hurt\" or \"injury\" and only then wake the AI to read the message and decide whether it's a real problem or just someone telling a story.",
+        "Moving data between tools. Copying a new lead from a form into your CRM, or a finished job into your invoicing app, follows the same steps every time. Script it.",
+        "Status checks. \"Is there anything new?\" should almost never cost tokens. Let a script answer that question and only call the AI when the answer is yes."
+      ]
+    },
+    {
+      "id": "ai-or-script",
+      "title": "How to decide what needs AI and what needs a script",
+      "paragraphs": [
+        "Ask whether the step needs someone to understand something or just follow a rule. Reading a free-form customer message and deciding how upset they are needs AI. Sending a message when a status changes doesn't.",
+        "A good test: could you write the step as a checklist a brand-new employee follows without thinking? If yes, it's a script. If the checklist would need a line like \"use your judgment,\" that's the part where the AI earns its tokens.",
+        "Most workflows end up as a mix. A script handles the trigger, the lookups, the formatting, and the sending. The AI handles the one or two steps in the middle where it has to read and decide. That hybrid is where you get the savings without losing the smart part."
+      ]
+    },
+    {
+      "id": "trim-what-the-ai-reads",
+      "title": "Then trim what the AI reads when it does run",
+      "paragraphs": [
+        "Once routine work is off the AI's plate, look at how much you give it on each run. Every word it reads costs tokens, so hand it the one new item and the context that item needs, not the whole inbox, the whole spreadsheet, or a long chat history.",
+        "If one source gives you the same information in a cleaner, smaller format, use that one. Getting the same data with less clutter can cost noticeably fewer tokens for the exact same result.",
+        "Long instructions that repeat on every run add up too. Keep your bot's standing instructions short and specific, and move rarely used details into files it only opens when it needs them."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want AI agents that don't burn through your usage limits?",
+    "description": "AIify It builds custom AI agents that run routine steps as scripts and save the AI for the decisions that need it, connected to the tools you already use.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-17"
+  }
+}
