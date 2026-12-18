@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, copyFile, readdir } from 'node:fs/promises';
 import { renderPage } from './page-template.mjs';
 import { renderPrivacyNotice } from './privacy-notice.mjs';
+import { renderFormConsent } from './form-consent.mjs';
 import { renderHome } from './home-template.mjs';
 import { auditDirectory } from './content-audit.mjs';
 import { renderService } from './service-template.mjs';
@@ -31,13 +32,40 @@ const home = shell
   .replace('<div id="root"></div>', `<div id="root">${renderHome(homeCopy)}</div>`);
 await writeFile('dist/index.html', home);
 await copyFile('dist/index.html', 'dist/404.html');
-for (const slug of ['about', 'privacy', 'terms']) {
+for (const slug of ['about', 'terms']) {
   const page = JSON.parse(await readFile(`content/pages/${slug}.json`, 'utf8'));
   await mkdir(`dist/${slug}`, { recursive: true });
   await writeFile(`dist/${slug}/index.html`, renderPage(site, page, stylesheets));
 }
+await mkdir('dist/privacy', { recursive: true });
+await writeFile('dist/privacy/index.html', renderPrivacyNotice(site, stylesheets));
+await mkdir('dist/form-consent', { recursive: true });
+await writeFile('dist/form-consent/index.html', renderFormConsent(site, stylesheets));
+const privacyUrl = `${site.url}/privacy/`;
 await mkdir('dist/privacypolicy', { recursive: true });
-await writeFile('dist/privacypolicy/index.html', renderPrivacyNotice(site, stylesheets));
+await writeFile('dist/privacypolicy/index.html', `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Notice</title>
+    <meta http-equiv="refresh" content="0;url=${privacyUrl}">
+    <link rel="canonical" href="${privacyUrl}">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="bingbot" content="noindex, nofollow">
+    <script>
+      (function () {
+        var dest = ${JSON.stringify(privacyUrl)};
+        location.replace(dest + location.search + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>This page has moved to <a href="${privacyUrl}">${privacyUrl}</a>.</p>
+  </body>
+</html>
+`);
 function hiddenOfferShell(shell) {
   const title = 'Offer AI Agent Swarms Under Your Brand | AIify Partner Program';
   const description = 'Offer your clients done-for-them AI agent swarms under your brand. You keep the client and set the price. We co-manage the work behind you for a fixed fee.';

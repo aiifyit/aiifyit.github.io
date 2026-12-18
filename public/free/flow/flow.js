@@ -76,6 +76,7 @@
     <label class="fx-f"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="64"><small></small></label>
     <input class="fx-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="fx-cta fx-submit" type="submit">Send <span aria-hidden="true">→</span></button>
+    <p class="fx-consent">By submitting this form, you agree to our <a href="/form-consent/">Form Consent</a> and acknowledge our <a href="/privacy/">Privacy Notice</a>. Calls with AIify may be recorded and transcribed.</p>
     <p class="fx-fine" id="fx-err" role="alert"></p></form></div>`;
   // ---- video helpers
   const V = {};

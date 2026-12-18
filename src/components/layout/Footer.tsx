@@ -31,7 +31,7 @@ export default function Footer() {
             </a>
           ))}
           <a href="/articles/" className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]">Articles</a>
-          {[['/about/', 'About'], ['/privacypolicy/', 'Privacy Policy'], ['/terms/', 'Terms']].map(([href, label]) => (
+          {[['/about/', 'About'], ['/privacy/', 'Privacy Policy'], ['/terms/', 'Terms']].map(([href, label]) => (
             <a key={href} href={href} className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]">{label}</a>
           ))}
         </nav>

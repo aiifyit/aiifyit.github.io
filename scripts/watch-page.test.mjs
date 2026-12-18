@@ -133,8 +133,10 @@ test('watch page is a standalone noindex VSL with the hire contract', () => {
   assert.match(css, /object-fit: contain/);
   assert.match(css, /html\.reel \.sound-gate \{ display: none !important; \}/);
   assert.equal(html.includes('<nav'), false);
-  assert.equal(html.includes('<footer'), false);
-  assert.equal(html.includes('<a '), false);
+  assert.match(html, /<footer class="site-footer"><a href="\/privacy\/">Privacy Policy<\/a><\/footer>/);
+  assert.equal((html.match(/<a /g) || []).length, 3);
+  assert.match(html, /By submitting this form, you agree to our <a href="\/form-consent\/">Form Consent<\/a>/);
+  assert.doesNotMatch(html, /type="checkbox"|Checking the phone\/text box is optional/);
   assert.equal(html.includes('controls='), false);
   assert.doesNotMatch(html, /calendly|timewithjosh/i);
   for (const label of ['Under $1M', '$1–5M', '$5–20M', '$20M+', 'Follow-ups &amp; admin', 'Sales &amp; leads', 'Ops &amp; reporting', 'Customer service']) {

@@ -206,7 +206,7 @@ assert.equal(png.toString('ascii', 12, 16), 'IHDR');
 assert.equal(png.readUInt32BE(16), 1200);
 assert.equal(png.readUInt32BE(20), 630);
 assert(png.includes(Buffer.from('IDAT')) && png.includes(Buffer.from('IEND')), 'PNG contains image data and an end chunk');
-for (const slug of ['about', 'privacy', 'terms']) {
+for (const slug of ['about', 'terms']) {
   const page = JSON.parse(await readFile(`content/pages/${slug}.json`, 'utf8'));
   const html = await readFile(`dist/${slug}/index.html`, 'utf8');
   assertNoPartnerLink(html, slug);
@@ -235,25 +235,57 @@ for (const slug of ['about', 'privacy', 'terms']) {
     assert(html.indexOf('<h2>Engagement length and cancellation</h2>') < html.indexOf('<h2>Security</h2>'));
     assert(html.indexOf('<h2>Security</h2>') < html.indexOf('<h2>Contact</h2>'));
   }
-  for (const href of ['/about/', '/privacypolicy/', '/terms/']) assert(html.includes(`href="${href}"`));
-  assert(!html.includes('href="/privacy/"'), `${slug} footer points at the privacy notice`);
+  for (const href of ['/about/', '/privacy/', '/terms/']) assert(html.includes(`href="${href}"`));
+  assert(!html.includes('href="/privacypolicy/"'), `${slug} footer points at the old privacy URL`);
 }
 {
-  const html = await readFile('dist/privacypolicy/index.html', 'utf8');
-  assertNoPartnerLink(html, '/privacypolicy/');
-  assert(!/noindex/i.test(html), '/privacypolicy/ stays indexable');
+  const html = await readFile('dist/privacy/index.html', 'utf8');
+  assertNoPartnerLink(html, '/privacy/');
+  assert(!/noindex/i.test(html), '/privacy/ stays indexable');
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   assert(html.includes('<h1>Privacy Notice</h1>'));
-  assert(html.includes('Effective YYYY-MM-DD'));
-  assert(html.includes(`rel="canonical" href="${site.url}/privacypolicy/"`));
+  assert(html.includes('Effective December 18, 2026'));
+  assert(html.includes('<h2>20. Contact us</h2>'));
+  assert(html.includes(`rel="canonical" href="${site.url}/privacy/"`));
   assert(!html.includes('type="module"'), 'Privacy notice needs no app JavaScript');
   assert.equal((html.match(/<table>/g) ?? []).length, 5);
   assert(!html.includes('[Confirm'));
+  assert(!html.includes('[If/when'));
+  assert(!html.includes('[Terms of Use]'));
+  assert(!html.includes('date of publication'));
   assert(!html.includes('Review memo'));
-  assert(!/will not load the LinkedIn Insight Tag/.test(html));
-  assert(sitemap.includes(`<loc>${site.url}/privacypolicy/</loc>`));
+  assert(!html.includes('not a complete legal policy'));
+  assert(html.includes('href="/terms/">Terms of Use</a>'));
   assert(sitemap.includes(`<loc>${site.url}/privacy/</loc>`));
-  for (const href of ['/about/', '/privacypolicy/', '/terms/']) assert(html.includes(`href="${href}"`));
+  assert(!sitemap.includes('/privacypolicy/'), 'Do not list the old privacy URL in the sitemap');
+  for (const href of ['/about/', '/privacy/', '/terms/']) assert(html.includes(`href="${href}"`));
+}
+{
+  const html = await readFile('dist/form-consent/index.html', 'utf8');
+  assertNoPartnerLink(html, '/form-consent/');
+  assert(!/noindex/i.test(html), '/form-consent/ stays indexable');
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  assert(html.includes('<h1>Form Consent</h1>'));
+  assert(html.includes(`rel="canonical" href="${site.url}/form-consent/"`));
+  assert(!html.includes('type="module"'), 'Form consent needs no app JavaScript');
+  assert(!html.includes('[Confirm'));
+  assert(!html.includes('[Counsel'));
+  assert(!html.includes('[Developer'));
+  assert(!html.includes('Checking the phone/text box is optional'));
+  assert(!html.includes('By checking this box'));
+  assert(html.includes('href="/privacy/">Privacy Notice</a>'));
+  assert(html.includes('href="/terms/">Terms</a>'));
+  assert(sitemap.includes(`<loc>${site.url}/form-consent/</loc>`));
+  for (const href of ['/about/', '/privacy/', '/terms/']) assert(html.includes(`href="${href}"`));
+}
+{
+  const html = await readFile('dist/privacypolicy/index.html', 'utf8');
+  assert(html.includes('http-equiv="refresh"'), '/privacypolicy/ uses a meta refresh');
+  assert(html.includes('location.replace'), '/privacypolicy/ uses JS location.replace');
+  assert(html.includes(`rel="canonical" href="${site.url}/privacy/"`), 'Old privacy URL canonical points at /privacy/');
+  assert(html.includes('name="robots" content="noindex, nofollow"'), '/privacypolicy/ is noindex');
+  assert(!html.includes('<h1>Privacy Notice</h1>'), 'Old privacy URL does not publish the notice');
+  assert(!html.includes('<div id="root"></div>'), 'Old privacy URL is a static redirect, not the app shell');
 }
 for (const bot of ['robots', 'googlebot', 'bingbot']) {
   for (const html of [offer, offerRedirect]) assert(html.includes(`name="${bot}" content="noindex, nofollow"`));

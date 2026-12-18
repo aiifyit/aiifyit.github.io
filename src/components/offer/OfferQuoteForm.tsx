@@ -3,6 +3,7 @@ import { useMagnetic } from './useMagnetic';
 import { useRef, useState } from 'react';
 import { createOfferQuoteDraft, OFFER_LEAD_ENDPOINT, OFFER_QUOTE_SOURCE } from '../../data/offerQuote.ts';
 import partnerCopy from '../../data/offerCopy.json';
+import FormConsentLine from '../ui/FormConsentLine';
 
 type Copy = typeof partnerCopy;
 type QuoteFields = { name: string; company: string; email: string; note: string };
@@ -69,6 +70,7 @@ export default function OfferQuoteForm({
     <div className="mt-5"><label htmlFor="quote-note" className="text-sm font-semibold">Anything we should know</label><textarea id="quote-note" name="message" required rows={4} maxLength={500} value={fields.note} onChange={e => update('note',e.target.value)} aria-invalid={invalid === 'note'} aria-describedby={invalid === 'note' ? 'quote-counter quote-error' : 'quote-counter'} className={`${fieldClass} resize-y`}/><p id="quote-counter" className="mt-2 text-right text-xs tabular-nums text-[var(--offer-muted)]">{fields.note.length}/500</p></div>
     {error && <p id="quote-error" role="alert" className="offer-form-error mt-4 text-sm">{error}</p>}
     <motion.button type="submit" disabled={sending} aria-busy={sending} className="offer-btn mt-6 w-full sm:w-auto" {...magnetic}>{copy.cta}</motion.button>
+    <FormConsentLine className="mt-4 text-[var(--offer-muted)]" />
     <p className="mt-4 text-sm leading-relaxed text-[var(--offer-muted)]">{copy.quote.reply}</p>
     {!OFFER_LEAD_ENDPOINT && <p className="mt-2 text-sm leading-relaxed text-[var(--offer-muted)]">Opens a draft in your email app; review and send it there.</p>}
     {draftText && <div className="mt-6"><p role="status" className="text-sm leading-relaxed text-[var(--offer-muted)]">{OFFER_LEAD_ENDPOINT ? 'You can send your message with the email draft below.' : 'Nothing has been sent from this page. If your email app did not open, use the draft below.'}</p><label htmlFor="quote-draft" className="mt-4 block text-sm font-semibold">Draft</label><textarea ref={draftRef} id="quote-draft" readOnly rows={10} value={draftText} className={`${fieldClass} text-sm leading-relaxed`}/><div className="mt-3 flex flex-wrap items-center gap-4"><button type="button" className="offer-text-link" onClick={() => { draftRef.current?.focus(); draftRef.current?.select(); }}>Select draft text</button><a href={mailto} className="offer-text-link">{copy.cta}</a></div></div>}
