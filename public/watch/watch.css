@@ -62,7 +62,9 @@ body::after {
 }
 body.lb-open { overflow: hidden; }
 
-.top, .page { position: relative; z-index: 1; }
+.top, .page, .site-footer { position: relative; z-index: 1; }
+.site-footer { padding: 0 16px 28px; text-align: center; }
+.site-footer a { color: var(--muted); font-size: 13px; text-underline-offset: 3px; }
 .top { padding: 14px 16px 0; }
 .logo { height: 30px; width: auto; display: block; }
 .page { padding: 8px 16px 28px; }
@@ -461,6 +463,8 @@ html[data-v="c"] .variant-c { display: block; }
   white-space: nowrap;
   animation: cta-pulse 1.047s ease-in-out infinite;
 }
+.form-consent { margin: -1.1em 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.form-consent a { color: var(--text); }
 .form-alert { min-height: 0; margin: 10px 0 0; color: #ffd0d6; font-size: 14px; }
 .form-alert:empty { display: none; }
 .thanks { text-align: center; padding: 12px 8px 8px; }
@@ -524,6 +528,17 @@ html.reel body::after { display: none; }
 html.reel .top,
 html.reel .eyebrow,
 html.reel .variant { display: none !important; }
+html.reel .site-footer {
+  position: fixed;
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  z-index: 6;
+  padding: 0;
+}
+html.reel:has(#cta-slot:not([hidden])) .site-footer {
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  bottom: auto;
+}
 html.reel .page {
   padding: 0;
   height: 100vh;

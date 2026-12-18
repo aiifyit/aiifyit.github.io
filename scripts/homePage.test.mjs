@@ -162,8 +162,12 @@ test('the homepage page uses the inquiry form and the partner page files stay pa
   assert.match(contact, /<LeadForm\b/);
   assert.match(contact, /submitLeadRequest\(OFFER_LEAD_ENDPOINT, draft.payload\)/);
   const lead = await readFile('src/components/ui/LeadForm.tsx', 'utf8');
-  assert.match(lead, /href="\/privacy\/"/);
-  assert.match(lead, /href="\/terms\/"/);
+  const consentLine = await readFile('src/components/ui/FormConsentLine.tsx', 'utf8');
+  assert.match(lead, /<FormConsentLine\b/);
+  assert.doesNotMatch(lead, /type="checkbox"|consent:/);
+  assert.match(consentLine, /href="\/form-consent\/"/);
+  assert.match(consentLine, /href="\/privacy\/"/);
+  assert.doesNotMatch(consentLine, /Checking the phone\/text box is optional|type="checkbox"/);
   assert.doesNotMatch(page, /createOfferQuoteDraft|partner-program|Message us/);
   assert.match(page, /HomeSwarm/);
   assert.match(page, /HomeStepGraphic/);

@@ -9,10 +9,17 @@ const InquiryPage = lazy(() => import('./pages/InquiryPage'));
 const BookPage = lazy(() => import('./pages/BookPage'));
 const SowIntakePage = lazy(() => import('./pages/SowIntakePage'));
 const NewOfferPage = lazy(() => import('./pages/NewOfferPage'));
+const PrivacyNoticePage = lazy(() => import('./pages/PrivacyNoticePage'));
+const FormConsentPage = lazy(() => import('./pages/FormConsentPage'));
 
 function OfferLegacyRedirect() {
   const location = useLocation();
   return <Navigate to={{ pathname: '/partner-program/', search: location.search, hash: location.hash }} replace />;
+}
+
+function PrivacyLegacyRedirect() {
+  const location = useLocation();
+  return <Navigate to={{ pathname: '/privacy/', search: location.search, hash: location.hash }} replace />;
 }
 
 function App() {
@@ -45,6 +52,13 @@ function App() {
           {/* Partner page uses OfferChrome; noindex, not in sitemap, robots.txt, or llms.txt. */}
           <Route path="/partner-program" element={<NewOfferPage />} />
           <Route path="/new-offer" element={<OfferLegacyRedirect />} />
+          {/* Fallback when the SPA shell is served instead of the static legal page. */}
+          <Route path="/privacy" element={<PrivacyNoticePage />} />
+          <Route path="/privacy/" element={<PrivacyNoticePage />} />
+          <Route path="/form-consent" element={<FormConsentPage />} />
+          <Route path="/form-consent/" element={<FormConsentPage />} />
+          <Route path="/privacypolicy" element={<PrivacyLegacyRedirect />} />
+          <Route path="/privacypolicy/" element={<PrivacyLegacyRedirect />} />
           <Route path="*" element={<MarketingPage />} />
         </Routes>
       </Suspense>

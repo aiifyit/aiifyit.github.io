@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from './Button';
+import FormConsentLine from './FormConsentLine';
 
 export interface LeadFormData {
   name: string;
@@ -8,7 +9,6 @@ export interface LeadFormData {
   company: string;
   message: string;
   website: string;
-  consent: boolean;
 }
 
 interface LeadFormProps {
@@ -24,7 +24,6 @@ const initialState: LeadFormData = {
   company: '',
   message: '',
   website: '',
-  consent: false,
 };
 
 const inputClasses =
@@ -149,21 +148,6 @@ export default function LeadForm({ onSubmit, submitting = false, className = '' 
         <p className="text-xs text-[var(--color-text-muted)] mt-2 text-right tabular-nums">{form.message.length}/500</p>
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-[var(--color-text-muted)] cursor-pointer select-none">
-        <input
-          type="checkbox"
-          required
-          checked={form.consent}
-          onChange={(e) => update('consent', e.target.checked)}
-          disabled={submitting}
-          className="mt-1 h-4 w-4 rounded border-[var(--color-border)] bg-[var(--color-surface-2)] accent-[var(--color-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-        />
-        <span>
-          You may contact me by phone or text about my inquiry. We won't spam
-          you or share your info. Read our <a href="/privacy/" className="underline underline-offset-4">Privacy</a> and <a href="/terms/" className="underline underline-offset-4">Terms</a>.
-        </span>
-      </label>
-
       <Button
         type="submit"
         variant="primary"
@@ -173,6 +157,7 @@ export default function LeadForm({ onSubmit, submitting = false, className = '' 
       >
         {submitting ? 'Submitting…' : 'Submit'}
       </Button>
+      <FormConsentLine className="text-[var(--color-text-muted)]" />
     </form>
   );
 }
