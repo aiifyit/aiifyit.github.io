@@ -1,0 +1,91 @@
+{
+  "slug": "how-to-automate-patch-management",
+  "title": "How to automate patch management",
+  "description": "Automate patch management by pulling new vulnerabilities daily, matching them to the software you run, and having an AI agent stage fixes for human approval.",
+  "category": "Agent access and security",
+  "takeaway": "You can't track every new vulnerability by hand. Set up a daily loop that pulls newly published vulnerabilities, matches them to the software you actually run, has an AI agent stage the official fix, and applies nothing until a person approves it in chat.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "paragraphs": [
+        "To automate patch management, set up a daily loop that does the tracking and research for you and leaves the final call to a person. Every day, the system pulls newly published vulnerabilities, checks them against the software your company actually runs, and flags only the ones that affect you. For each match, an AI agent finds the official fix, prepares it, and asks you in chat whether to apply it. Nothing changes until someone says yes.",
+        "In practice, that's five steps:"
+      ],
+      "bullets": [
+        "Pull newly published vulnerabilities daily from government feeds, vendor advisories, and active threat feeds.",
+        "Scan your own software inventory daily and cross-reference it with that list, so you only hear about vulnerabilities that affect you.",
+        "Have an AI agent research the official patch and stage the fix.",
+        "Ask a person to approve each patch in chat before it's applied.",
+        "Repeat the loop every day, because new vulnerabilities keep coming."
+      ]
+    },
+    {
+      "id": "why-manual-patching-falls-behind",
+      "title": "Why manual patching falls behind",
+      "paragraphs": [
+        "Many small and mid-sized businesses ignore security patching until a breach or ransomware attack forces their hand. By then, accounts are already compromised or data is being held hostage.",
+        "The problem is volume. Even a lean business can easily have hundreds, or more than a thousand, software packages, tools, and backend systems running across its servers, apps, and integrations. Thousands of new vulnerabilities are published every month. No one can check every new advisory against all of that on top of their actual job.",
+        "Attackers read the same public advisories you do and start looking for systems that haven't been fixed. The gap between a fix being available and your team applying it is the window they use, and automation is how you keep it short."
+      ]
+    },
+    {
+      "id": "match-vulnerabilities-to-what-you-run",
+      "title": "Match new vulnerabilities to the software you actually run",
+      "paragraphs": [
+        "Every day, pull newly published vulnerabilities automatically. Good sources include CVE records in the National Vulnerability Database, CISA's Known Exploited Vulnerabilities catalog, advisories from the vendors whose software you use, and threat feeds that report actively exploited zero-days. Vendor advisories usually name the exact fixed version, and the known-exploited list shows which flaws attackers are already using, so you know what to fix first.",
+        "At the same time, scan your own inventory: every server, backend system, application dependency, and connected tool your company runs, with the version of each. Build the list from the systems themselves, using package managers, dependency files, and server scans, so it reflects what's actually running today, not what an old spreadsheet says.",
+        "Then cross-reference the two lists. A vulnerability only matters to you if it affects a product and version you run. That filter is what makes this workable: instead of thousands of advisories a month, you see a short list that applies to you."
+      ]
+    },
+    {
+      "id": "let-an-agent-research-and-stage-the-fix",
+      "title": "Let an AI agent research and stage the fix",
+      "paragraphs": [
+        "When a match turns up, an AI agent does the research a person would otherwise do by hand. It reads the advisory, finds the official patch from the vendor or project maintainer, and checks exactly which version or configuration change fixes the problem. Keep it to official sources, such as the vendor's advisory or the project's release notes, not forum posts or unverified downloads.",
+        "Then it stages the change so it's ready to apply. For each match, it should prepare:"
+      ],
+      "bullets": [
+        "The exact version to upgrade to, or the exact setting to change.",
+        "The command or update it will run to apply the fix.",
+        "Whether the fix needs a restart or a short outage.",
+        "How to roll the change back if something breaks."
+      ]
+    },
+    {
+      "id": "require-human-approval",
+      "title": "Require human approval before anything is applied",
+      "paragraphs": [
+        "The agent should never apply a patch on its own. Instead, it sends a short alert in Slack or whatever chat tool your team uses and asks one question: \"Do you want me to apply this?\" Only after a person replies yes does it run the patch, confirm the new version is in place, and report back.",
+        "This keeps a person in charge of every change. Patches occasionally break things, and only someone who knows your business can decide whether a fix goes in now or after hours. Build the approval check into the system itself, not just the agent's instructions, so no patch can run without a recorded yes. That limits the damage if the agent is ever misconfigured or fed bad information.",
+        "Each alert should tell the approver:"
+      ],
+      "bullets": [
+        "Which system is affected.",
+        "Which vulnerability it is, and whether it's being actively exploited.",
+        "The exact fix: the target version or the setting to change.",
+        "Anything to know first, such as a required restart."
+      ]
+    },
+    {
+      "id": "keep-the-loop-running-every-day",
+      "title": "Keep the loop running every day",
+      "paragraphs": [
+        "Security is a moving target. New vulnerabilities are published every day, and your own software changes as you add tools, update apps, and connect new services. You never finish patching once, so the vulnerability pull and the inventory scan run every day, not once a quarter.",
+        "Once the loop is running, your team's part is small: read a few alerts, answer yes or not yet, and move on. Anything you put off stays open and comes back in the next day's alerts until it's fixed. The system does the tracking, matching, and research. Your team keeps the decisions.",
+        "Keep a log of every match, alert, approval, and applied patch. It shows what's still waiting, and it gives you a ready answer when a customer, insurer, or auditor asks how you handle security updates."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want patches tracked daily and applied only after you approve?",
+    "description": "AIify It builds and co-manages custom AI agents that match new vulnerabilities to the software you run, stage the official fixes, and ask your team in chat before applying anything.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-18"
+  }
+}
