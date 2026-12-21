@@ -1,0 +1,98 @@
+{
+  "slug": "how-to-connect-mcp-server-to-chatgpt",
+  "title": "How to connect MCP server to ChatGPT",
+  "description": "Add your MCP server's HTTPS URL as a custom connector in ChatGPT's settings, sign in, then test in a new chat with an instruction to call it on every message.",
+  "category": "Custom AI agents",
+  "takeaway": "To connect an MCP server to ChatGPT, add its public HTTPS URL as a custom connector in ChatGPT's Apps settings, complete the OAuth or connection-code sign-in, and test it in a brand-new chat so you aren't working from a stale tool list. Connecting only makes the tools available, so give ChatGPT a standing instruction to call your connector on every message before it answers. Before your team uses it, delete duplicate test connectors, check the raw tool output for leaked instructions or data from other connectors, and test permissions from a standard member account instead of your admin login. Build a custom server when you need role-based access to proprietary data or one server that works the same way in ChatGPT, Claude, and Grok.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: add it as a custom connector, then test in a new chat",
+      "paragraphs": [
+        "To connect an MCP server to ChatGPT, add your server's URL as a custom connector in ChatGPT's settings, sign in, turn the connector on in a chat, and test it in a brand-new conversation. ChatGPT connects to remote MCP servers over HTTPS. The connection comes from ChatGPT's servers, not from your computer, so a server running on localhost won't work unless you expose it through a tunnel that gives it a public HTTPS address. A tunnel is fine for testing. For your team, host the server somewhere permanent.",
+        "Here's the setup:"
+      ],
+      "bullets": [
+        "Open Settings, then Apps (older versions call it Connectors). You may need to turn on Developer mode under Advanced settings first, and on Business and Enterprise workspaces an admin may need to allow custom connectors before the option appears.",
+        "Create a new connector. Give it a name your team will recognize and paste the full HTTPS URL of your MCP endpoint, which often ends in /mcp.",
+        "Pick the authentication your server uses and finish signing in. With OAuth, ChatGPT sends you to your server's login page. If your server issues connection codes, that's where the user enters theirs.",
+        "Open a brand-new chat, turn the connector on from the + menu in the message box, and ask a question only your server can answer. If the reply includes details ChatGPT couldn't know on its own, the connection works.",
+        "Do all your testing in new chats, not existing threads. Older chats can keep the tool list they loaded before you connected the server or changed its tools. If you change tool names or descriptions later, refresh the connector from its settings page, then start another new chat."
+      ]
+    },
+    {
+      "id": "why-chatgpt-ignores-your-mcp-server",
+      "title": "Why ChatGPT still ignores your MCP server after you connect it",
+      "paragraphs": [
+        "Connecting the server only makes its tools available. ChatGPT still decides on its own, message by message, whether to call your server or answer from what it already knows. People call this the model \"going rogue.\" Ask \"What's our refund policy?\" and you can get a typical refund policy that sounds right but isn't yours.",
+        "Two things fix most of it. First, write tool descriptions on your server that say when to use each tool, like \"Use this for any question about our products, policies, pricing, or internal procedures.\" ChatGPT reads those descriptions when it decides what to call. Second, give it a standing instruction. Here's a starter you can copy and adjust:",
+        "\"Before you answer any message in this chat, call the [connector name] connector with my request, even if you think you already know the answer. Base your reply on what the connector returns. If it returns nothing relevant or fails, tell me that instead of answering from general knowledge. Only add outside information if I ask for it, and label it as outside information.\"",
+        "Paste it as the first message in a chat, or save it in your custom instructions or a project's instructions so you don't have to repeat it. If your team also connects the same MCP server to Claude or Grok, put the same rule in those assistants' instructions. Each assistant makes its own call about when to use tools. One shared rule keeps their behavior consistent, and when answers do differ, you've already ruled out the instructions as the cause."
+      ]
+    },
+    {
+      "id": "clean-up-duplicate-connectors",
+      "title": "Clean up duplicate test connectors and don't trust display names",
+      "paragraphs": [
+        "During setup and staging, you usually end up with more than one connector: one pointing at your dev server, one at production, and sometimes a leftover from an earlier attempt. If they're all enabled and expose the same tool names, ChatGPT can call any of them, and nothing in the answer tells you which server it came from.",
+        "Renaming a connector doesn't solve this. The name is only a display label. Rename \"KB staging\" to \"Company KB\" and the menu looks right, but the server URL underneath, the account it signed in with, and the permissions it was granted are exactly what they were before.",
+        "Before you hand the setup to your team:"
+      ],
+      "bullets": [
+        "Open each connector's details and check the server URL, not the name.",
+        "Disconnect and delete old test connectors completely. Don't just rename them or switch them off where someone can turn them back on.",
+        "If your organization already has a shared connector or approved URL for this server, use that instead of adding a duplicate.",
+        "Keep dev and production on clearly different addresses, like mcp-staging.example.com and mcp.example.com, so one look at the URL tells you which is which."
+      ]
+    },
+    {
+      "id": "inspect-the-raw-tool-response",
+      "title": "Inspect the raw tool response and check other active connectors",
+      "paragraphs": [
+        "Don't judge a test by ChatGPT's final answer alone. Expand the tool call in the conversation to see the raw request ChatGPT sent and the raw output your server returned. You're checking two things.",
+        "First, your server's internal instructions should stay hidden from the end user. If your server uses its own system prompts, routing rules, or notes, none of that should show up in the output, and neither should API keys, internal IDs, or records the user isn't allowed to see. Only the response payload you meant to send should come back. Treat everything in the raw output as visible to the user, because the model can repeat any of it if someone asks.",
+        "Second, if a test chat shows internal data you didn't expect, check what other connectors are enabled on that account before you blame your MCP server. A connected drive, inbox, or team chat on the same account can pull its content into the thread. Look at which connector handled each tool call and trace the unexpected content back to a specific call. If it came from another connector, your server isn't the problem. ChatGPT's memory can also carry details over from earlier chats, so check that setting too."
+      ]
+    },
+    {
+      "id": "test-with-a-member-account",
+      "title": "Test with a real member account, not your admin login",
+      "paragraphs": [
+        "Admin accounts usually see everything, which hides permission bugs. If your server accidentally returns every document to every user, an admin test still looks perfect. Run your tests from a standard member account with the same role your users will have, in a fresh chat.",
+        "Here's what to check:"
+      ],
+      "bullets": [
+        "Role-based access in both directions. Ask for something that role shouldn't see and confirm the server returns nothing or a clear \"no access\" message, not a summary of the restricted content. Then ask for something the role should see and confirm it comes back.",
+        "Where permissions are enforced. Your server should decide what each user can see based on who signed in. An instruction telling the model not to share something is not access control.",
+        "Tool approval prompts. Tools that change data should ask before they run, and a user's choice to always allow a tool or be asked every time should stick the way you expect. ChatGPT treats tools marked with the MCP readOnlyHint annotation as read-only, so leave that off anything that writes, sends, or deletes.",
+        "Revoking access. Revoke or regenerate that user's connection code, then send a message in a new chat. The old code should stop working right away, and the user should be asked to reconnect, with no leftover access."
+      ]
+    },
+    {
+      "id": "when-to-build-a-custom-mcp-server",
+      "title": "When a custom MCP server is worth building",
+      "paragraphs": [
+        "If your data already lives in a mainstream tool with a built-in ChatGPT connector, and that connector's permissions match how your team works, use it. Setup takes minutes and there's nothing for you to maintain.",
+        "A custom MCP server is worth building when one or more of these apply:"
+      ],
+      "bullets": [
+        "You have a proprietary knowledge base, like internal procedures, pricing rules, or product specs, and different roles should see different parts of it.",
+        "Your data sits in internal databases or line-of-business systems that no built-in connector reaches.",
+        "You want the assistant to carry out steps in a workflow, like creating a ticket or updating a record, under your own validation rules, not just read documents.",
+        "Your team uses more than one assistant. One MCP server can serve ChatGPT, Claude, and Grok, so you write the access rules and business logic once instead of rebuilding them three times.",
+        "You need a record of who asked for what and which data came back, kept on a server you control."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want an MCP server your team can use in ChatGPT, Claude, and Grok?",
+    "description": "AIify It builds custom MCP servers and AI agents that connect to the tools and data you already use, with permissions set by role. One server can work across ChatGPT, Claude, and Grok, so you don't rebuild the same logic for each assistant.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-21"
+  }
+}
