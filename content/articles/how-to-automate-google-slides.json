@@ -1,0 +1,82 @@
+{
+  "slug": "how-to-automate-google-slides",
+  "title": "How to automate Google Slides",
+  "description": "Automate Google Slides by staging data in a spreadsheet, copying slides from pre-built template decks, and generating a clean client version automatically.",
+  "category": "Workflow automation",
+  "takeaway": "The cleanest way to automate Google Slides is to put a Google Sheet between your incoming data and your final deck. Pull rates, specs, and comparisons into the spreadsheet first, add checkboxes to control what gets included, and have your automation copy slides from existing branded decks in a single Drive folder rather than generating layouts from scratch. Always output a separate \"Client Version\" that strips internal notes, and route anything uncertain to an approvals channel for a quick human check before it reaches a client.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: stage your data, copy existing slides, verify before output",
+      "paragraphs": [
+        "Google Slides automation works cleanly when you treat your spreadsheet as a staging area and your existing slide decks as a template library. Instead of having a script or AI tool build slide layouts from raw data, you pull incoming information into a Google Sheet first. The sheet holds your rates, product specs, comparison totals, and a checkbox column for which items belong in the final deck. Your automation then copies pre-built, branded slides from a designated Drive folder and populates them with the verified data.",
+        "The automation drops a link to the matched Drive asset right in the spreadsheet so someone can verify it in ten seconds before the deck generates. When the deck is ready, the automation creates a duplicate with a clear name like \"Client Version\" that strips out all internal notes, speaker comments, and revision flags. This approach keeps your working files intact while producing a clean deliverable every time."
+      ]
+    },
+    {
+      "id": "why-most-google-slides-automations-look-bad",
+      "title": "Why most Google Slides automations look bad and break",
+      "paragraphs": [
+        "The common failure mode is trying to build slide layouts from scratch. Scripts that create text boxes, position images, and apply formatting rarely match what your design team already built. The spacing is off, fonts render inconsistently, and the result looks like a template from 2012. AI tools that generate slides have the same problem — they don't know your brand guidelines, and they can't replicate the exact layouts your team has already refined.",
+        "The second failure is pulling images directly from incoming emails or external sources. Proposal attachments often contain compressed, low-resolution images that look fine in an email but fall apart when stretched across a slide. If your automation grabs whatever image file it finds and drops it into a deck, you end up with pixelated product shots and blurry floor plans.",
+        "The third failure is letting raw data flow straight into a client-facing deck without a verification step. Pricing changes, typos in product names, and mismatched SKUs all end up in front of a client because no one had a chance to catch them. Automation without a human checkpoint produces mistakes at scale."
+      ]
+    },
+    {
+      "id": "staging-spreadsheet-with-checkboxes",
+      "title": "Put a staging spreadsheet with checkboxes between your data and your slides",
+      "paragraphs": [
+        "Your Google Sheet is the control panel for the entire automation. When new data comes in — from a form submission, an email parser, a CRM export, or a manual entry — it lands in the spreadsheet first. Each row represents an item that might go into the deck: a product, a service package, a location comparison, a pricing tier.",
+        "Add a checkbox column so a person can mark which rows belong in the final deck. This takes five seconds and prevents the automation from including items that shouldn't be there. The spreadsheet also calculates totals, comparisons, and any derived numbers so the automation doesn't have to do math on the fly.",
+        "Have the automation write the matched Drive asset link directly into a column in the spreadsheet. When you're reviewing the staging data, you can click the link and confirm it's the right slide deck for that item. This verification step catches mismatches before they become problems. Structure your formulas so that deleting unused rows doesn't break your cost totals or comparison calculations — use SUMIF or FILTER functions that reference the full range rather than hardcoding row numbers."
+      ]
+    },
+    {
+      "id": "reuse-existing-slide-decks-from-one-folder",
+      "title": "Reuse existing verified slide decks from one canonical Drive folder",
+      "paragraphs": [
+        "If your team already has high-resolution, on-brand slides for recurring items — products, service packages, case studies, office locations, vendor comparisons — use them. Don't recreate what already exists. Your automation should copy slides from these existing decks and assemble them into a new presentation.",
+        "Don't maintain a separate spreadsheet that manually indexes which Drive folder contains which asset. That index goes out of date the moment someone moves, renames, or adds a file. Instead, standardize your folder names under one root folder and scope your automation's search to that location. If your folder structure follows a consistent naming convention, the automation can find the right deck by matching the item name to the folder name.",
+        "There are cases where the archived deck isn't the right source. If an incoming proposal includes custom specs, updated floor plans, or item-specific images that supersede what's in your archive, pull those files from the active proposal instead. The automation should check for proposal-specific attachments first and fall back to the archived deck when nothing newer exists."
+      ]
+    },
+    {
+      "id": "keep-working-notes-generate-clean-client-version",
+      "title": "Keep your working notes and always generate a clean client version",
+      "paragraphs": [
+        "Internal teams rely on notes, revision history, and calculation flags inside working decks and spreadsheets. Comments like \"verify this number with finance\" or \"swap image after photoshoot\" help the team track what's done and what's pending. Don't delete them as part of the automation.",
+        "Instead, have the automation create a separate duplicate of the finished deck with a clear label like \"Client Version\" or \"Final Version.\" This duplicate strips out all speaker notes, comments, and revision markers before anything goes to a client. The working version stays intact with its full history, and the client version is clean.",
+        "This also protects you from accidentally sending internal pricing notes, margin calculations, or candid feedback to a client. The separation is structural, not dependent on someone remembering to delete sensitive content before sending."
+      ]
+    },
+    {
+      "id": "route-uncertain-items-to-approvals-channel",
+      "title": "Route weird, incomplete, or sensitive items to an approvals channel",
+      "paragraphs": [
+        "Not every item will match cleanly. Some incoming data has typos, missing fields, or ambiguous product names. Some items are confidential and shouldn't appear in a standard deck without explicit approval. Some file attachments are malformed or missing entirely.",
+        "Set up a dedicated Slack channel or chat thread where the automation flags these cases. Instead of guessing and letting bad data land in a presentation, the automation posts a message: \"Couldn't match 'ProModel X-7' to any existing deck. Please verify or provide the correct asset.\" Someone checks it, provides the right link or confirms it should be skipped, and the automation continues.",
+        "This keeps the automation moving on everything it can handle confidently while routing the edge cases to a human. The alternative — stopping the entire process or making incorrect guesses — is worse."
+      ]
+    },
+    {
+      "id": "how-to-roll-it-out-safely",
+      "title": "How to roll it out without risking a real client deck",
+      "paragraphs": [
+        "Start with a controlled test on one internal project. Run the full flow from intake through spreadsheet staging to finished deck. Verify that the branding matches your standards, the slide order is correct, and all the data populated where it should.",
+        "Document your exact required slide order in a reference guide. If your decks always open with a title slide, then an overview, then individual item slides, then a comparison summary, then a closing slide, write that down. The automation should follow this order, and your test verifies that it does.",
+        "Once the internal test passes, run it on a small batch of real work with the approvals channel active. Watch for patterns in what gets flagged. If the same type of mismatch keeps appearing, fix the root cause — maybe a folder name doesn't match the expected format, or a product name has inconsistent spelling across systems. After a week of clean runs, you can trust it on live work with less hands-on monitoring."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want slide decks generated cleanly from your spreadsheets and Drive?",
+    "description": "AIify It builds workflow automations that stage your data in Google Sheets, match verified slide templates from Drive, and generate clean client-ready decks without manual formatting.",
+    "label": "Explore workflow automation",
+    "href": "/services/workflow-automation/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-22"
+  }
+}
