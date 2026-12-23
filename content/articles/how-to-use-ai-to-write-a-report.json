@@ -1,0 +1,80 @@
+{
+  "slug": "how-to-use-ai-to-write-a-report",
+  "title": "How to use AI to write a report",
+  "description": "To use AI to write a report, give it your last few finished editions and the data it asks for, then check every figure against a separate citations sheet.",
+  "category": "Workflow automation",
+  "takeaway": "Don't ask AI to write your report from a blank prompt. Give it your last few finished editions and have it tell you what data it needs. Let it write the first two drafts, with your team's notes in between, and have it list where every figure came from on a separate sheet. Your team does the final edit and signs off on every number.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: start from your past editions",
+      "paragraphs": [
+        "To use AI to write a report, start with the reports you've already finished. Give it your last three or four editions and let it learn the pattern before it drafts anything new. Your team still owns the numbers and the final edit.",
+        "This matters most on long reports that come around on a schedule, like a 100-page quarterly board book or the executive packet that goes out every month. Readers expect the same layout every time. The section order barely changes from one quarter to the next, and neither does the tone of the commentary. A generic prompt has no way of knowing any of that, so what comes back reads like a blog post about your company.",
+        "One edition usually isn't enough. Any single quarter can have quirks, like a one-off section about an acquisition or a chart somebody added once and dropped. With three or four in front of it, the model can tell what stays the same and what changes each time.",
+        "When you upload them, tell it these are the approved final versions and the next one should match them. Before it writes anything, have it describe the format back to you. If it misses something, like the variance table your finance section always opens with, correct it before you go on."
+      ]
+    },
+    {
+      "id": "ask-what-it-needs-before-it-writes",
+      "title": "Ask what it needs from you before it writes",
+      "paragraphs": [
+        "People usually skip this part and guess. You upload a few spreadsheets you think are relevant and hope that's enough. Then a revenue figure shows up on page 12 that you never gave it, and you lose an afternoon working out where it came from.",
+        "Do it the other way around. Once it has read your past reports, and before it drafts a single page, have it list every file and number it needs from you for the period you're reporting on. A good list is specific. It might ask for the pipeline export from your CRM, or headcount by department as of the last day of the quarter. Some of it you'll have ready. Some you'll have to chase from other teams.",
+        "This also cuts down on made-up numbers. When a model is missing a figure, it tends to fill the gap with something that sounds about right. Tell it to leave an obvious placeholder wherever data is missing, and not to guess at anything you didn't give it.",
+        "Save the list once it's settled. Next quarter you can send the requests out on day one."
+      ]
+    },
+    {
+      "id": "when-leadership-says-no-ai",
+      "title": "When leadership says no AI on the board book",
+      "paragraphs": [
+        "On a sensitive report, someone in leadership may tell you not to use AI on it at all. Don't argue, and don't quietly work around it. Ask what worries them.",
+        "It's usually two things. One is unreviewed AI slop going out with your name on it, smooth sentences that nobody checked. The other is company data being used to train a public model.",
+        "The data question is the easier one. If you're on a paid business or team workspace, go into the admin settings and check that model training on your data is turned off. Then show leadership where that setting lives. Don't promise it from memory. Plans and defaults vary by provider, so look at your own account.",
+        "For the other worry, ask for sign-off to use AI on the first two drafts only, the rough one and the revision built from feedback. The final edit stays with people on your team. Get that agreement in writing, even if it's a two-line email."
+      ]
+    },
+    {
+      "id": "run-two-drafts-with-feedback",
+      "title": "Run two drafts with a feedback round in between",
+      "paragraphs": [
+        "Let the model put together version one from your inputs and the past editions. It won't be ready to send. What you want from it is the structure in place and the numbers in the right sections, so people have something real to react to.",
+        "Then pass it around. You and each department owner read the parts you're responsible for and leave plain notes, the way you'd mark up a colleague's draft. A note like \"use year over year here, not quarter over quarter\" is plenty. Nobody has to write prompts. Collect every note in one document, labeled by page or section.",
+        "Hand that document back and ask for version two with the fixes made. Have it list which notes it acted on and which it couldn't, so you can see if anything got skipped, then spot-check a few against the new draft.",
+        "After version two, stop prompting. Your team edits the final version directly in a draft that already looks like your report, so nobody spends days formatting from a blank page. More rounds of AI revision past that point mostly just move words around."
+      ]
+    },
+    {
+      "id": "separate-citations-sheet",
+      "title": "Get a separate citations sheet for fact-checking",
+      "paragraphs": [
+        "If your readers don't want footnotes all over the finished report, leave them out. Ask for a separate citations sheet with each draft instead.",
+        "That sheet ties every figure and claim back to its source. Each line should read something like, \"On page 14 I wrote X, and I pulled it from Y.\" The Y needs to be specific enough to open, such as a named tab in a spreadsheet or a dated export from one of your systems.",
+        "Whoever is checking the report works down the sheet line by line and opens each source to confirm the number. There's no hunting through old files to find where a figure came from. If a line points to a file that doesn't have that figure in it, or there's no source at all, you've caught a hallucination before the report leaves your desk.",
+        "You need a fresh sheet with every version. Page numbers shift when sections grow or get cut, and a figure that was right in version one can change in the revision."
+      ]
+    },
+    {
+      "id": "keep-final-ownership-with-your-team",
+      "title": "Keep final ownership with your team",
+      "paragraphs": [
+        "Be clear about who does what. AI handles the drafting. That includes the layout that repeats each quarter and the second pass built from your notes. You and your team stay responsible for every number in the report and every recommendation it makes.",
+        "The recommendations need the closest look. A model can draft a decent summary of what happened in the quarter from your data. Deciding what the board should do about it is a judgment call, and that should come from someone who'll be in the room to answer for it.",
+        "Before the report goes out, someone reads the full final draft with the citations sheet open beside it. Skimming only the sections you care about doesn't count. Department owners should also check their own pages one last time, since they're the ones most likely to notice a figure that looks wrong.",
+        "If a number in the final draft doesn't show up on the citations sheet, treat it as wrong until someone finds the source. If nobody can, take it out."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want recurring reports assembled cleanly from your own data?",
+    "description": "AIify It builds workflow automations that pull from your existing systems, draft recurring executive reports against your past templates, and include source citations so your team can verify every figure before it goes out.",
+    "label": "Explore workflow automation",
+    "href": "/services/workflow-automation/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-23"
+  }
+}
