@@ -1,0 +1,65 @@
+{
+  "slug": "how-to-use-ai-in-a-meeting",
+  "title": "How to use AI in a meeting",
+  "description": "To use AI in a meeting, stream live captions from your note-taker to an agent so it drafts work and sends you private follow-up questions before you hang up.",
+  "category": "Custom AI agents",
+  "takeaway": "Stop waiting until a meeting ends to put AI to work. Connect your note-taker's live captions to an agent that listens every few seconds, starts drafting what you promise out loud, and privately prompts you for missing details while the other person is still on the call. Keep automatic actions switched off by default and lock triggers to your own voice so it never acts on a passing comment.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer: stream live captions to an agent while you talk",
+      "paragraphs": [
+        "To use AI in a meeting, connect your meeting note-taker so it sends live transcript chunks to an AI agent every few seconds during the call. Instead of waiting for a post-call summary, the agent listens for commitments you make out loud and starts preparing the work while you are still talking.",
+        "Most people treat meeting AI like a recorder. The call finishes, a summary lands in your inbox ten minutes later, and the action items sit untouched until tomorrow. By then you have forgotten half the context and you end up sending two more emails just to ask a question you could have settled in thirty seconds on the call.",
+        "When the transcript streams live, that gap disappears. You do not need to stop talking or type prompts into a chat window. You just run the conversation normally and let the captions feed the work behind the scenes."
+      ]
+    },
+    {
+      "id": "direct-it-with-your-voice",
+      "title": "Direct the work out loud without touching a keyboard",
+      "paragraphs": [
+        "Once a tool like Fireflies is pushing captions every seven or ten seconds, you can steer your assistant just by speaking naturally. If you tell someone on the call that you will send over a product sheet or pull together a proposal, your assistant picks that line up from the stream and starts on it right away.",
+        "You still have to spell out what counts as a real trigger in the system instructions. Tell it to watch for moments where you commit to doing something yourself, like pulling a document or drafting an email. Without that rule, it either sits quiet the whole call or tries to act on every random thought you mention.",
+        "Simple jobs are the best place to start. Looking up a file in Drive or putting together a first draft of a follow-up email takes a few seconds in the background, and it is sitting ready for your eyes before the call wraps."
+      ]
+    },
+    {
+      "id": "private-follow-up-questions",
+      "title": "Let it send you private questions before the call ends",
+      "paragraphs": [
+        "The biggest surprise with a live meeting setup is not the drafting. It is having something quietly tap you on the shoulder when you are missing a piece of information.",
+        "Say you promise to build a proposal during a sales call. Your assistant starts putting it together in the background and notices nobody mentioned a target price point. Instead of guessing or waiting until after the call, it sends a short note that only you can see, telling you to ask about budget before you hang up.",
+        "You ask the question naturally while the person is still right there. Seven seconds later, their answer comes through in the next caption chunk, and the draft gets updated with the real number. You leave the call with a finished draft instead of another half-done task on your plate."
+      ]
+    },
+    {
+      "id": "keep-automatic-actions-off-by-default",
+      "title": "Leave automatic actions off until you turn them on",
+      "paragraphs": [
+        "Do not let a live agent run wild on every calendar invite. A lot of business calls are exploratory discovery chats where people toss out rough ideas nobody plans to act on. If automatic actions stay on all the time, you will end up with half-baked docs and clutter from conversations that went nowhere.",
+        "Put a simple buffer in front of it. Have it join in quiet mode by default, where it can watch the captions and wait. When you are on a call where you actually want it working, flip it on with a click or tell it out loud to start taking actions for that meeting.",
+        "That small pause saves a ton of cleanup. You get the speed on working sessions and client reviews without worrying about what it might kick off during an open-ended intro call."
+      ]
+    },
+    {
+      "id": "lock-triggers-to-your-own-voice",
+      "title": "Only let it act on your voice and your sign-off",
+      "paragraphs": [
+        "One thing people worry about right away is what happens if someone else on the call asks for something. Your instructions should make this strict: it ignores requests spoken by other attendees unless you explicitly approve them.",
+        "If a client says they want a contract sent over, nothing should happen on its own. If you reply out loud and say that sounds good, go ahead and draft it, then your confirmation is what kicks off the work.",
+        "Keep external sending behind a human check too. Letting it research an answer or save a draft email in your inbox is safe because nothing leaves your account until you read it. Never let a live transcript trigger an automatic send to an outside person, because one misheard sentence in a caption is all it takes to send the wrong thing."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want a live meeting assistant that preps follow-ups while you talk?",
+    "description": "AIify It builds custom AI agents that connect to your meeting note-taker, draft follow-up work in the background, and keep every external send under your approval.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-24"
+  }
+}
