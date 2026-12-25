@@ -1,0 +1,65 @@
+{
+  "slug": "how-to-build-an-ai-agent-for-your-business",
+  "title": "How to build an AI agent for your business",
+  "description": "List the work that repeats in your business each day or week, then build a working AI agent on your own workflow before you roll it out to a team.",
+  "category": "Custom AI agents",
+  "takeaway": "Open a plain spreadsheet and write down the work that repeats every day or week, with the files each job needs. Build five or six agents at most from that list, then train them on live tasks while you watch and correct their steps. Keep client records in one shared place that a single coordinator agent connects to. When your own version runs smoothly, export each agent's instructions and test them in a blank account before a team touches them.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "paragraphs": [
+        "Start by writing down the work you repeat every day or every week. A plain spreadsheet is enough. Then pick one of those jobs and build a working prototype on your own workflow, with your real files, before you try to roll anything out to a team.",
+        "A lot of owners stall before they get that far. They sit down to brainstorm a dream list of agents from scratch instead of looking at the tasks already eating up their calendar. A week later there's a long document of ideas, and the Monday report is still getting built by hand.",
+        "Your calendar already shows you where to start. Look back over the last two weeks and mark anything you did more than once. Those are the jobs to hand off first, because you know what a good result looks like and you'll spot a bad one quickly."
+      ]
+    },
+    {
+      "id": "map-recurring-tasks-first",
+      "title": "Map your recurring tasks first",
+      "paragraphs": [
+        "Build the list around tasks. A job title or an abstract idea gives you nothing concrete to hand off. Each row should be something that actually gets done, like sending overdue invoice reminders on Tuesday morning. If a row could describe a whole person's job, split it up until each line is one piece of work.",
+        "Put the daily and weekly jobs down first, then add the slower monthly or annual ones that tend to sneak up on you, like license renewals. Next to each task, note the files or records it needs. If a job depends on a client list that only lives in someone's head, you want to know that before you build on it.",
+        "Keep the starting lineup small, around five or six useful agents at most. Create the agents first, with just a name and a rough scope for each. Then add their tasks and scheduled routines one at a time, ticking off each spreadsheet row as it gets assigned. Anything left unticked is a job you're keeping on purpose or forgot to hand over."
+      ]
+    },
+    {
+      "id": "train-each-agent-on-live-work",
+      "title": "Train each agent on live work",
+      "paragraphs": [
+        "Don't worry about making anything reusable on day one. It's tempting to sort out which steps are your personal quirks and which ones should become universal defaults. That's much easier after a few weeks of real use, when you can see which steps you keep correcting.",
+        "What works better is handing over a real job the moment you notice it. Say you want to dig up old prospects who had a sales call last year and never bought. Just tell the agent to go find them. Watch how it decides who counts, then correct its steps while the task is still on your screen.",
+        "Running it for real turns up edge cases no planning doc would have caught. Some of those prospects may have bought later under a different email address, or the call notes might sit in a folder you never pointed it to. Save each correction into its instructions so you aren't fixing the same mistake next week."
+      ]
+    },
+    {
+      "id": "connect-your-core-data-in-one-place",
+      "title": "Connect your core data in one place",
+      "paragraphs": [
+        "With a few agents running, it seems natural to wire each one into your systems separately. Skip that. Put your client records and reference files in one shared database or tool server, then connect that to a single primary coordinator agent.",
+        "Your other agents get what they need through the coordinator. That keeps you from maintaining half a dozen separate logins, and when a password changes or a subscription lapses, you fix one connection instead of checking every agent to see which ones broke.",
+        "The other problem it solves is stale copies. If one agent has last month's price sheet saved and another reads the current version, two different quotes can go out to the same client. With everything pulling from one place, you update the price sheet once and the whole lineup sees the new numbers on its next run."
+      ]
+    },
+    {
+      "id": "export-and-test-in-a-blank-account",
+      "title": "Export the instructions and test in a blank account",
+      "paragraphs": [
+        "Once your own prototype runs smoothly, have each agent export its full instruction set from scratch. A copy you saved weeks ago won't have the corrections from live training, so ask for the complete set written out fresh, detailed enough that a stranger could follow it.",
+        "Bundle those files together with a short onboarding readme. A new user should be able to work through it top to bottom without calling you, starting with which data to connect and where the coordinator fits in.",
+        "Then load the bundle into a fresh test account with nothing of yours in it. Something usually breaks, like a missing file path or an instruction that only made sense because of an earlier conversation. Fix it in the bundle, then run the fresh-account test again. Repeat until setup goes through cleanly without you stepping in."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Not sure which tasks to hand off first?",
+    "description": "AIify It helps you pick the recurring jobs worth handing off and builds custom agents around them, starting with a prototype on your own workflow.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-25"
+  }
+}
