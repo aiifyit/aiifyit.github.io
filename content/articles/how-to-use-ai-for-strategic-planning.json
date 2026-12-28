@@ -1,0 +1,65 @@
+{
+  "slug": "how-to-use-ai-for-strategic-planning",
+  "title": "How to use AI for strategic planning",
+  "description": "Use AI for strategic planning by having your team talk through what's working, then let it turn that brain dump into owned tasks you approve.",
+  "category": "Team operations",
+  "takeaway": "Get your leadership team on a call and just talk about what's working and what isn't, while an assistant writes it all into one shared planning doc. Then have it break that doc into goals, tasks with owners and due dates, and small steps under each task. Your team approves the breakdown before anything lands on your project board. After that it tracks progress, does the pieces it can handle, and anyone can ask it what's still open.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "paragraphs": [
+        "To use AI for strategic planning, let your team do the talking and let the AI do the paperwork. You get your leaders on a call, everybody says what's working and what's stuck, and an assistant writes those points into one shared planning document while you talk. When you're done, it reads the whole thing and turns it into goals and tasks for you to check.",
+        "Most people try it the other way around. They open ChatGPT, type \"write me a strategic plan for next year,\" and get back something that could belong to any company in their industry. It sounds fine and nobody uses it, because it came from a prompt instead of from the people who actually run the business.",
+        "The planning still comes from you. What changes is that nobody has to sit there afterward turning a messy conversation into a project plan, which is usually the part that never gets done."
+      ]
+    },
+    {
+      "id": "start-with-a-brain-dump",
+      "title": "Start with a brain dump, not a template",
+      "paragraphs": [
+        "Skip the SWOT worksheet at the start. Just have each person talk about what's going well, what isn't, and what they're already working on. Rambling is fine here. People say more useful things when they're not trying to fill in a box.",
+        "If each person on the team has their own assistant listening to the call, each one can add its person's points to the shared doc. If you only have one, a meeting recorder plus a single assistant works too. It just needs to end up in one place, because the value comes from seeing everyone's notes side by side.",
+        "Keep it to one document per planning cycle. When notes are spread across chat threads and personal notebooks, nothing can line them up, and you lose the overlap between what two people said separately."
+      ]
+    },
+    {
+      "id": "turn-it-into-tasks",
+      "title": "Have it break the notes into goals and tasks",
+      "paragraphs": [
+        "Once the brain dump is done, ask your assistant to read everything the team wrote together and pull out the goals. Under each goal, it should write tasks with an owner and a due date, and then the actual steps for each task. A task like \"fix onboarding\" isn't useful until it says who does what first, and by when.",
+        "Be specific in how you ask for this. Tell it to use only what people said in the doc, to flag anything that doesn't have a clear owner, and to ask you about it instead of guessing. You want it pointing out gaps, not filling them in with made-up priorities.",
+        "Then the team reviews the breakdown together. Usually that's a quick pass where people say that looks good, or move a date, or hand a task to someone else. Nothing goes onto the board until you've approved it."
+      ]
+    },
+    {
+      "id": "let-it-run-the-board",
+      "title": "Let it put the work on your board and track it",
+      "paragraphs": [
+        "After approval, connect your assistant to the project tool you already use. Our own team runs it on Trello. Each approved task becomes a card with its owner, due date and steps, and from there the assistant keeps an eye on progress the way a project manager would, nudging people when things slip.",
+        "Some tasks it can just do. If a step is drafting a document or writing a follow-up email, let it do the first version and bring it back to you finished, so the owner only reviews it. Anything that goes out to a customer or a partner should still wait for a person to say yes.",
+        "Between meetings, anyone on the team can open a voice chat and ask what's still open for them. It walks them through their items one at a time, which is a lot easier than digging through cards on a Friday afternoon."
+      ]
+    },
+    {
+      "id": "plan-more-often",
+      "title": "Plan more often, without more meetings",
+      "paragraphs": [
+        "Once this is running, quarterly planning starts to feel slow. Our team moved from once a quarter to once a month, mostly because updating the plan stopped being a chore.",
+        "You also don't need everyone on a call every time. A person can do their own brain dump in the shared doc on any given week, and the assistant lines it up with what everyone else said. It shifts assignments, dates and priorities to match, and the team reviews those changes the same way they reviewed the first plan.",
+        "The live meeting is still worth having when you need to make a big call together. For keeping the plan current, a few minutes of talking from each person is usually enough."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want your planning to turn into actual work?",
+    "description": "AIify It sets up assistants that capture your team's planning sessions, break them into owned tasks, and keep your project board current after the meeting ends.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-28"
+  }
+}
