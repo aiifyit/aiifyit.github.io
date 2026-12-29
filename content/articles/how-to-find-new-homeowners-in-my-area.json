@@ -1,0 +1,65 @@
+{
+  "slug": "how-to-find-new-homeowners-in-my-area",
+  "title": "How to find new homeowners in my area",
+  "description": "Set up a Zillow saved search for recently sold homes in your service area, then have techs leave door hangers at the ones a few minutes off their routes.",
+  "category": "Sales and marketing",
+  "takeaway": "A Zillow saved search for recently sold homes in your service area gives you a running list of people who just bought nearby. An AI assistant can check that list on a schedule and keep only the houses that are a few minutes off a stop your techs already have. Each match goes on the tech's schedule as a door hanger drop in your field service software, one to a few per tech a day. Run it as a trial for a couple of months and track which hangers turn into calls.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "paragraphs": [
+        "To find new homeowners near you, set up a saved search on Zillow for recently sold homes in your service area and filter it for the kind of house you actually work on. If you run a pool company, that means sold homes that were listed with a pool. Zillow can then send you a daily or weekly digest of the homes that match.",
+        "A list sitting in your inbox doesn't get you in front of anyone, though, and you're not going to send a truck out for one house. So what some home service owners do is have an AI assistant check each new address against where their techs are already going over the next day or two. It keeps only the houses that are a few minutes off a stop that's already booked.",
+        "Each of those houses becomes a door hanger drop on that tech's schedule in your routing or field service software. The tech hangs one on the door while they're in the area anyway, and the new owner hears from you around the time they're sorting out who's going to look after the pool or the yard."
+      ]
+    },
+    {
+      "id": "set-up-the-saved-search-on-zillow",
+      "title": "Set up the saved search on Zillow",
+      "paragraphs": [
+        "On Zillow, pull up the area you actually serve and switch the search from homes for sale to sold homes. Narrow it to recent sales so you're only seeing people who just closed. Then add the filter that fits your work. For a pool company that's homes listed with a pool, and a lawn company might set a minimum lot size so it isn't chasing condos.",
+        "Save the search and set the email updates to daily. Weekly works too, but daily gets a hanger on the door sooner after the sale. Have the digest go to an inbox you're fine giving your assistant access to, like a separate address you only use for this.",
+        "There's a catch with the email, though. When a lot of homes match, the digest doesn't always include every listing, so some sales slip by and you never see them. Having the assistant open the saved search results page itself on a regular schedule catches the ones the email leaves out. Just check Zillow's terms of use before you set up anything automated on the site."
+      ]
+    },
+    {
+      "id": "keep-only-the-short-detours",
+      "title": "Keep only the short detours",
+      "paragraphs": [
+        "The matching step runs once a day, or on whatever schedule you set. It picks up the new addresses and looks at where your techs are booked over the next couple of days, pulling those stops from the software you already schedule jobs in.",
+        "The test is drive time. You only want houses that add a few minutes to a stop someone is already making, and distance on a map can fool you here. A house that's a mile and a half from a stop as the crow flies can turn into ten minutes of driving once the tech has to go around a creek or back out to the main road.",
+        "Your routing software or a mapping service can return the actual driving time between the stop and the house, and that's the number to compare against your cutoff. Houses that miss by a little go on a separate list instead of getting deleted."
+      ]
+    },
+    {
+      "id": "add-the-drop-to-your-techs-schedule",
+      "title": "Add the drop to your tech's schedule",
+      "paragraphs": [
+        "For each house that makes the cut, your assistant creates a work order for a door hanger drop in your field service or routing software, using the software's API. So before you plan around any of this, make sure yours has an API that can create work orders. The work order itself can be simple, just the address and a note that it's a hanger drop. Once it's saved, the drop shows up on the tech's schedule like any other job, and the route optimizer slots it in with the rest of the day's stops.",
+        "Keep the numbers low. One to a few drops per tech per day is plenty, and at that pace it doesn't feel like a second job on top of their route. The houses on that separate list, the ones just outside the cutoff, can go to a field manager or to whoever picks up extra work when the schedule is light.",
+        "Listing data won't always match what you filtered for, either. A house can show up as having a pool when the pool in the description is really the neighborhood's community pool. You'll get some of those, so let your techs skip a drop that obviously doesn't fit and close the work order out as skipped."
+      ]
+    },
+    {
+      "id": "pay-your-techs-and-run-it-as-a-trial",
+      "title": "Pay your techs and run it as a trial",
+      "paragraphs": [
+        "Some owners pay their techs a small amount for each hanger they drop, plus a bonus when one of those houses turns into a customer. That gives the tech a reason to get out of the truck for a drop on a busy afternoon, when it would be easy to skip.",
+        "Run it as a trial for a couple of months before you decide whether to keep it. Every drop is already a work order, so you have a record of which houses got a hanger and on what day. When a new customer calls, check their address against those records and keep a running tally of the ones that match.",
+        "At the end of the trial, add up what it cost you in hangers and tech pay, then put that next to the jobs that came from houses on your drop list. Some of those people might have called you anyway, so don't expect the count to be exact."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Want this set up on your routes?",
+    "description": "We can build an assistant that reads your saved search and adds door hanger drops to your techs' schedules in the software you already use.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-29"
+  }
+}
