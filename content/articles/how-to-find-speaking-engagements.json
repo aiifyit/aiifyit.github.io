@@ -1,0 +1,65 @@
+{
+  "slug": "how-to-find-speaking-engagements",
+  "title": "How to find speaking engagements",
+  "description": "Find speaking engagements by looking up where speakers who reach your customers have spoken recently, then applying to those same events.",
+  "category": "Sales and marketing",
+  "takeaway": "To find speaking engagements, pick a few speakers who already reach your customers and look up where they've spoken recently or are booked to speak. An AI agent that can browse the web can do that research and then find each event's speaker application or organizer contact. Tell it to skip pay-to-speak events and flag any request for sponsorship or speaker fees. It can fill out applications from your bio and talk description, but read each one before it goes out under your name.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "paragraphs": [
+        "Find speaking engagements by starting with other speakers instead of event listings. Pick a few people who already speak to the audience you want to reach, then look up where they've spoken recently and where they're booked next. For each of those events, find out how to apply, whether that's a form on their site or a person you need to email.",
+        "Doing this by hand means clicking through one event site after another. An AI agent that can browse the web will handle most of that digging once you give it the speakers' names. It looks up their public appearances, then checks each organizer's site for the next edition and a way to apply.",
+        "It can also fill out the applications from your bio and a description of your talk. You'd still want to read each one before it's sent, because your name is on it."
+      ]
+    },
+    {
+      "id": "pick-speakers-who-reach-your-customers",
+      "title": "Pick speakers who reach your customers",
+      "paragraphs": [
+        "The usual approach is to search for calls for speakers and work through whatever comes up. A lot of it won't fit. Some events draw a crowd that would never buy from you, and some only book well-known names.",
+        "Starting with speakers comes at it from the other direction. If an organizer booked someone who speaks on your topic to the same kind of buyer you sell to, they've already shown they want that subject in front of that audience. So think of a few people like that. They don't have to be famous. A consultant who works in your industry is a good pick, and so is a founder whose customers overlap with yours.",
+        "This narrows your search to events that have already booked speakers like you, so you're not applying to random gigs. A short list of names is fine for a first pass, and you'll add more as you notice who keeps turning up on the same agendas."
+      ]
+    },
+    {
+      "id": "have-an-agent-trace-their-appearances",
+      "title": "Have an agent trace their appearances",
+      "paragraphs": [
+        "Give the names to an agent with web access and ask it to dig into each speaker's public appearances. Past conference agendas are a good place to look. So are the posts speakers write when they announce a talk, since those often point to events that haven't happened yet. For each appearance, have it record the event and its date. A link to the source helps too, so you can check its work.",
+        "Next, for each event on that list, have it visit the organizer's website and find the upcoming edition. It's looking for the speaker application, which many events post as a call for proposals. If there isn't one, a contact for whoever plans the program will do. Events that are open right now go to the top of your list.",
+        "A lot of these events will have already happened. For those, have it check when applications opened last time, and note when next year's are likely to open. When there's no way to tell, the organizer's email or contact form goes on your list instead."
+      ]
+    },
+    {
+      "id": "skip-pay-to-speak-events",
+      "title": "Skip pay-to-speak events",
+      "paragraphs": [
+        "Some speaking invitations are really sales pitches. The event says it's looking for speakers. Once you apply, you find out there's a fee to get on stage. It might be called a sponsorship package or a speaker fee, and the price can be steep.",
+        "Spell this out in your instructions to the agent. Events that clearly require payment to speak get skipped. Any other request for sponsorship money or a speaker fee gets flagged, and your assistant stops there until you've had a look.",
+        "The reason to flag rather than skip is that sponsorship on its own isn't a bad sign. Plenty of legitimate conferences sell sponsor booths and still choose speakers from the proposals they receive. When something is flagged, check whether paying is the only way onto the program, or whether there's a free application too."
+      ]
+    },
+    {
+      "id": "hand-off-the-applications-and-keep-a-record",
+      "title": "Hand off the applications and keep a record",
+      "paragraphs": [
+        "Once you have events with open applications, your assistant can fill them out. Give it your bio and a description of the talk you want to give. The description should say who the talk is for and what the audience gets out of it. It can then adjust that material to each event's questions and word limits.",
+        "Read every completed application before it's submitted. It goes out under your name, so a wrong detail about the event reflects on you. Set it up so it stops before the submit button and sends you what it wrote. Then you fix anything that's off and submit it yourself.",
+        "Keep a simple record of every event it finds and whether you've applied. A spreadsheet is enough. That way the same event doesn't get two applications from you. Have it rerun the search on a schedule too, for example once a week, so it catches new appearances as speakers post about them. Before it brings you anything, it should check the record so you only see events that are new or whose applications have opened since the last run."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Let an agent do the event research",
+    "description": "AIify It can build you an agent that tracks where speakers who reach your customers appear, then drafts applications for you to approve before anything goes out.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-30"
+  }
+}
