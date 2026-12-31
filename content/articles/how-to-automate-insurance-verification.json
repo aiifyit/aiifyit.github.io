@@ -1,0 +1,79 @@
+{
+  "slug": "how-to-automate-insurance-verification",
+  "title": "How to automate insurance verification",
+  "description": "Automate insurance verification by checking each order against your sources in a fixed sequence and sending results to staging for a person to approve.",
+  "category": "Workflow automation",
+  "takeaway": "To automate insurance verification, have software check each order against a fixed sequence of clearinghouses and other sources, and log which one answered. Orders missing the payer or member ID should stop in a \"needs review\" status with the reason, and payers that can only be checked on their own portal should get a note telling staff to check by hand. Results go to a staging area where someone on your benefits team approves them, and every successful check should stamp today's date. Give reverification its own queue for the batch that comes due after the first year, and expect only a modest gain over the manual process at first.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "paragraphs": [
+        "You automate insurance verification by having software run the eligibility check on each order against a fixed list of clearinghouses and other sources, in the same sequence every time. What comes back doesn't go straight into the patient's main record. It goes to a staging area, where someone on your benefits team looks it over and approves it.",
+        "The other half of it is telling the software when to leave an order alone. An order that's missing the payer or the member ID should skip the check and go into a status like \"needs review\" with the reason. Same thing if it needs a Medicare ID and the one on file won't work. Some payers can't be checked automatically at all, so orders for those payers should carry a note telling staff to log into the payer's portal and check by hand.",
+        "Once checks are running, there are two things I'd watch. Every successful check should stamp today's date in the \"date verified\" field, and you should test that on purpose, because the way a record is saved can leave the old date in place. Rechecks get their own queue too, because after year one you'll have a pile of active rentals and pending orders due again.",
+        "Expect a modest start. In the real build this article draws on, a verification tool we built for a healthcare client ran slightly better than the fully manual process at first, and saving the benefits evidence into the document system was still done by hand. You improve it from there with feedback from the people who do the checks, mapping new payers as gaps turn up."
+      ]
+    },
+    {
+      "id": "check-sources-in-a-fixed-order",
+      "title": "Check your sources in a fixed order",
+      "paragraphs": [
+        "Start by deciding which sources to check and in what order. In the healthcare build, the tool went to one clearinghouse first. If the patient's plan wasn't there, it fell back to a second, and after that a third. One more source sat at the very end as the payer of last resort.",
+        "Write that order down where your team can actually read it. Buried in a settings screen doesn't count. When no source finds a plan, the person reviewing that order needs to know which sources were already tried before they start checking by hand. If you change the sequence later, update the written version at the same time.",
+        "Then have the tool log which source answered on every check. When a result in staging looks off, the first thing a reviewer will want to know is which source sent it. That way they can tell at a glance if the answer came from your first clearinghouse or one further down."
+      ]
+    },
+    {
+      "id": "stop-and-flag-instead-of-guessing",
+      "title": "Stop and flag instead of guessing",
+      "paragraphs": [
+        "Some orders shouldn't get checked, period. If the payer or the member ID is missing, don't run the check. The same goes for an order that needs a Medicare ID and doesn't have a usable one. Kick the order into a \"needs review\" status and write down why, so whoever grabs it next isn't starting from zero.",
+        "You might be tempted to let the software guess at the missing piece. Resist that. If the guess is wrong, the result can look just as finished as a correct one, and once it's sitting in staging next to real results, a reviewer has no obvious reason to doubt it.",
+        "Then there are payers your software just can't reach. When an order goes to one of them, staff have to log into that payer's own portal to see the patient's coverage. What you don't want is an order sitting there with no result while everybody assumes it got checked.",
+        "Flag those orders instead. In that build, each one got a note telling staff to check that payer by hand. Keep a running list of which payers get the note, because you'll want it when you go back to map the payers you haven't covered yet."
+      ]
+    },
+    {
+      "id": "use-a-staging-area",
+      "title": "Use a staging area and watch the verification date",
+      "paragraphs": [
+        "Don't let finished checks write straight into the main record. Send them to staging. It's basically a waiting room for results. Someone on your benefits team looks at what came back and approves it. Only approved results move into the record.",
+        "Your benefits team keeps the final say on every result, which is what lets you start running checks before every payer is mapped. If a source sends back something strange, a person catches it in staging, and the information already in the record stays as it was.",
+        "Keep an eye on the \"date verified\" field. In testing, a new check wrote its results to staging, but the verification date kept an older value. The likely cause was the save itself. The save was an update-or-insert, and it kept the old date instead of writing the new one.",
+        "Make sure every successful check stamps today's date, and test that on purpose. Run a fresh check on an order that already has an old verification date, then look at the field. If the old date sticks, the record claims nobody has looked at that plan in months, when you checked it this morning. Your recheck queue reads that date, so it ends up working off bad info."
+      ]
+    },
+    {
+      "id": "give-reverification-its-own-queue",
+      "title": "Give reverification its own queue",
+      "paragraphs": [
+        "After the first year, a big batch of active rentals and pending orders will need to be checked again. A lot of it hits in January. If you haven't planned for it, those rechecks end up mixed in with new orders.",
+        "Build a separate reverification queue. With rechecks in their own list, your team can see how big the batch is and work through it without losing track of new orders coming in.",
+        "Let staff group that queue by payer. When every order for one payer sits together, someone can run the whole group at once instead of jumping from payer to payer.",
+        "Check how many orders the screen shows at a time, too. Staff on that project needed to see more than 10 at once, so they could pull up all of one payer's orders and run them together. A screen capped at 10 breaks a large payer group across several pages."
+      ]
+    },
+    {
+      "id": "roll-it-out-with-your-team",
+      "title": "Roll it out with the team that does the work",
+      "paragraphs": [
+        "It's fine to leave a step manual at first. On the same project, saving the benefits evidence into the document system was still done by hand. Say that plainly in your process notes and when you train people, so nobody assumes the evidence is being filed automatically.",
+        "Be honest about early results, too. At first, that setup ran only slightly better than the fully manual process. Tell your team that before launch, so a modest start doesn't get read as proof that the whole thing failed.",
+        "Get feedback from the people doing the verification work as you roll it out. They'll spot it fast when a staged result doesn't line up with what the payer's portal says. Give them an easy way to report those, and look at the reports often.",
+        "Map payers as you find gaps. When a payer turns up that the tool can't handle, decide whether one of your sources can cover it or whether it belongs with the payers staff check by hand. When you change it, go fix the written version too so the two don't drift apart."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Get help automating insurance verification",
+    "description": "Talk with us about which eligibility checks can run on their own and where your benefits team should review results before they're saved.",
+    "label": "Explore workflow automation",
+    "href": "/services/workflow-automation/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2026-12-31"
+  }
+}
