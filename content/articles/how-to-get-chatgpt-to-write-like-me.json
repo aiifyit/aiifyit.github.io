@@ -1,0 +1,63 @@
+{
+  "slug": "how-to-get-chatgpt-to-write-like-me",
+  "title": "How to get ChatGPT to write like me",
+  "description": "Get ChatGPT to write like you by having it describe your writing from past emails and chats, then save that description and reuse it for drafts.",
+  "category": "Custom AI agents",
+  "takeaway": "We had an agent read our emails and Slack messages so it could learn how we write. It made a detailed description, we adjusted it for our online community, and we saved it as a document. You can get ChatGPT to write like you with the same steps: give it your own messages, save its description of your writing, and have it read that document before drafting.",
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "paragraphs": [
+        "ChatGPT can write like you if it has a written description of your style based on your actual messages. Give it emails you sent and messages from your team chat, then ask it to describe how you phrase things. You'll get a document you can correct and reuse.",
+        "Over time, agents lose some of the earlier context in a conversation. Some bots on our team were producing writing we didn't like, and when we talked about why, one possibility was that they weren't referring back to a saved document. A document stays put even when the conversation moves on."
+      ]
+    },
+    {
+      "id": "use-messages-you-wrote",
+      "title": "What to give it",
+      "paragraphs": [
+        "Use messages you wrote yourself. Go to your sent email and pick out some that sound like you, then add a few from your team chat. If you wrote to a customer in a way you'd never write again, skip that one.",
+        "You can copy those messages into a file and upload it, or paste them into the conversation. Either way, remove anything private first. I'd be especially careful with customer information, which ChatGPT doesn't need in order to learn how you phrase an email.",
+        "Ask it to describe your phrasing in detail. When it's done, read the answer slowly. If the only thing it tells you is that you're friendly, ask it to look again and explain what you actually do. For example, it might notice that you start an email with the answer and explain afterward. Check a claim like that against one of your original emails before you accept it."
+      ]
+    },
+    {
+      "id": "adjust-for-the-audience",
+      "title": "Change it a little for the people reading",
+      "paragraphs": [
+        "We didn't use our description exactly as it came out. Our agents were going to write for community members, so we tweaked it to fit how we wanted to speak there.",
+        "Do the same for your own use. Say you skip greetings when you message your team on Slack. That's fine there, but a customer might find an email without a greeting a bit abrupt, so you could add a note that emails to customers should start by addressing them by name. The rest can stay the way you normally write."
+      ]
+    },
+    {
+      "id": "save-a-separate-document",
+      "title": "Save the description outside the chat",
+      "paragraphs": [
+        "Have it create a document containing the final description, and keep that file. In a long conversation, an AI agent can lose some of the earlier context. The file is still there when that happens.",
+        "We saved our writing description as a document for exactly that reason. Before rewriting all of an agent's instructions, check whether it can still find the document with your writing style in it.",
+        "Keep one document per person if several people on your team are using this. Name each file after the person."
+      ]
+    },
+    {
+      "id": "reference-it-before-drafting",
+      "title": "Use the document every time you draft",
+      "paragraphs": [
+        "Attach the document or paste it in at the beginning of a new conversation. For an agent that can access your files, put the location in its instructions and tell it to open the file before it starts writing.",
+        "If an agent is also going to publish the writing somewhere, it needs to know how that platform works. We gave ours the API documentation for our community platform so it knew which endpoints were available. Keep that documentation separate from the file about your writing.",
+        "Read the drafts before sending them. When you edit a phrase because you wouldn't say it that way, update the saved document as well. Otherwise you'll probably end up making the same edit again in another conversation."
+      ]
+    }
+  ],
+  "cta": {
+    "title": "Get help setting up AI agents that write for your business",
+    "description": "Talk with us about building custom AI agents that draft your messages using your own saved writing instructions.",
+    "label": "Explore custom AI agents",
+    "href": "/services/custom-ai-agents/"
+  },
+  "review": {
+    "privacy": "approved",
+    "claims": "approved",
+    "reviewedOn": "2027-01-01"
+  }
+}
